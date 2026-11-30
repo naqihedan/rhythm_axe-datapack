@@ -44,7 +44,7 @@
     # 在对位置进行缓动计算过程中会因为计分板而损失精度，所以放弃用tp指令对齐中心消除误差，直接用方块的角落作为最终位置
     # 展示实体的坐标与时间轴起点坐标相同
     # 展示实体的translation要做到一改全改，main reset animate_index_finish 都要改
-    summon block_display ~ 0.0 10000.0 {Tags:["timeline_preview"],block_state:{Name:"minecraft:pale_oak_trapdoor"},Glowing:1b,glow_color_override:65280,\
+    summon block_display ~ 0.0 10000.0 {Tags:["timeline_preview"],block_state:{id:"minecraft:pale_oak_trapdoor"},Glowing:1b,glow_color_override:65280i,\
         transformation:{translation:[-3.0d,-0.3d,0.0d],left_rotation:[0.0,0.0,0.0,1.0],right_rotation:[0.0,0.0,0.0,1.0],scale:[7.0,1.0,1.0]}}
     summon marker ~ 0.0 10000 {Tags:["timeline_start"]}
         # 展示实体与时间轴原点的x轴位置 = 9999.5 - ( index_map * 512 + index_line * 8 + 4 )
