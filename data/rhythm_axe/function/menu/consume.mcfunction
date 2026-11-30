@@ -7,6 +7,16 @@ scoreboard players reset @s menu_click
 scoreboard players enable @s menu_click
 # 统一操作反馈音（与编辑器点击同款）
 playsound minecraft:ui.button.click master @s ~ ~ ~ 1 1
+# ========== 导入对话框的回调（11991~11993）==========
+# ⚠️ 必须放在 `map_list.open` 守卫**之前**：玩家可能从聊天栏直接 `rhythm_axe_mod import`
+#    弹对话框（没打开谱面总表 ⇒ map_list.open 不存在），此时点对话框按钮也必须生效。
+#    这几条是**独立于菜单会话**的入口，不算「菜单页按钮」。
+# 11991 预览【确认导入】→ 弹「选择合并方式」对话框
+# 11992 【取最高合并】/ 11993 【完全覆盖】→ 写回并刷新排行榜
+# 11994 【取消】/【好】→ 关闭对话框
+# 11995 / 11996 【扫描更多位置】→ 扩大范围重扫（siblings / wide）
+execute if score #menu_value menu matches 11991..11996 run function rhythm_axe:map_list/import/consume
+execute if score #menu_value menu matches 11991..11996 run return 0
 # 没有菜单开着 → 静默忽略（旧聊天行里残留的按钮点不动）
 execute unless data storage rhythm_axe:map_list {open:1b} run return fail
 # 分发：按**值所属号段**（每个页面有独立号段，值即归属）
@@ -22,9 +32,15 @@ execute if score #menu_value menu matches 11801..11810 run return run function r
 # 11901..11905 = 总表操作行【🎮 游玩】【✏️ 编辑】【🏆 排行榜】【＋新建谱面】【⚙️设置】
 #   · 11901..11903 对「选中的谱面」生效；
 #   · 11904【＋新建谱面】/ 11905【⚙️设置】不依赖选中
-# ⚠️ 菜单层是按**值段路由**：新增固定值必须同时扩这里 + panel19 守卫 + panel19 分支 + 按钮发射点，
+# 11906 = 【💾导入成绩】：调 mod 扫描旧存档并弹预览对话框（2026-11 新增）
+#   ⚠️ 菜单层是按**值段路由**：新增固定值必须同时扩这里 + panel19 守卫 + panel19 分支 + 按钮发射点，
 #    漏了本行会直接落到 wrong_panel（「该按钮不属于当前面板」），而 check_all_panel_coverage.py 查不出来。
-execute if score #menu_value menu matches 11901..11905 run return run function rhythm_axe:map_list/panel/panel19
+execute if score #menu_value menu matches 11901..11906 run return run function rhythm_axe:map_list/panel/panel19
+# 11906 = 【💾导入成绩】：调 mod 扫描旧存档并弹预览对话框（2026-11 新增）
+#   ⚠️ 菜单层是按**值段路由**：新增固定值必须同时扩这里 + panel19 守卫 + panel19 分支 + 按钮发射点，
+#    漏了本行会直接落到 wrong_panel（「该按钮不属于当前面板」），而 check_all_panel_coverage.py 查不出来。
+#   ⚠️ 11991~11993（导入对话框按钮）在上面单独处理，不在这里（不依赖菜单会话）。
+execute if score #menu_value menu matches 11901..11906 run return run function rhythm_axe:map_list/panel/panel19
 execute if score #menu_value menu matches 12101..12104 run return run function rhythm_axe:room/panel/panel21
 execute if score #menu_value menu matches 12201..15302 run return run function rhythm_axe:options/panel/panel22
 execute if score #menu_value menu matches 16001..16007 run return run function rhythm_axe:options/panel/panel22
