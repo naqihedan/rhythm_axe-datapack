@@ -2,7 +2,7 @@
 # 手持挥砍动画：启动（以玩家身份调用；type = down/left/up/right）
 # 只改手持物品的 item_model 组件，其余组件（名称/附魔/耐久等）全程保留
 # 仅当手持物品带 custom_data {rhythm_axe:1b}（即小木斧）才启用，否则直接返回
-execute unless items entity @s weapon.mainhand *[minecraft:custom_data~{rhythm_axe:1}] run return fail
+execute unless items entity @s weapon.mainhand *[minecraft:custom_data~{rhythm_axe:1b}] run return fail
 $data modify storage rhythm_axe:prop swing set value {type:"$(type)"}
 # 皮肤编号（custom_data.axe_skin，0~6）；data get 失败时 store 写 0 = 木斧
 execute store result storage rhythm_axe:prop swing.skin int 1 run data get entity @s weapon.mainhand.components."minecraft:custom_data".axe_skin

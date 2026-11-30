@@ -31,10 +31,10 @@ kill @e[tag=decor_example]
 #       初始 translation 就是第 1 帧的位置（避免出生时都挤在锚点闪一下）。
 # ★ block_state 是 block_display 的必需字段（item_display 才用 item 字段）。
 # ★ view_range 调大（默认 1.0 太小），否则稍远就看不见。
-summon minecraft:block_display 6.0 5.0 19.0 {block_state:{Name:"minecraft:white_concrete"}, view_range:10000.0f, Tags:["decor","decor_example","decor_example_0"], transformation:{left_rotation:[0f,0f,0f,1f], right_rotation:[0f,0f,0f,1f], scale:[0.5f,0.5f,0.5f], translation:[2.0f,0.0f,0.0f]}}
-summon minecraft:block_display 6.0 5.0 19.0 {block_state:{Name:"minecraft:orange_concrete"}, view_range:10000.0f, Tags:["decor","decor_example","decor_example_1"], transformation:{left_rotation:[0f,0f,0f,1f], right_rotation:[0f,0f,0f,1f], scale:[0.5f,0.5f,0.5f], translation:[0.0f,0.0f,2.0f]}}
-summon minecraft:block_display 6.0 5.0 19.0 {block_state:{Name:"minecraft:purple_concrete"}, view_range:10000.0f, Tags:["decor","decor_example","decor_example_2"], transformation:{left_rotation:[0f,0f,0f,1f], right_rotation:[0f,0f,0f,1f], scale:[0.5f,0.5f,0.5f], translation:[-2.0f,0.0f,0.0f]}}
-summon minecraft:block_display 6.0 5.0 19.0 {block_state:{Name:"minecraft:cyan_concrete"}, view_range:10000.0f, Tags:["decor","decor_example","decor_example_3"], transformation:{left_rotation:[0f,0f,0f,1f], right_rotation:[0f,0f,0f,1f], scale:[0.5f,0.5f,0.5f], translation:[0.0f,0.0f,-2.0f]}}
+summon minecraft:block_display 6.0 5.0 19.0 {block_state:{id:"minecraft:white_concrete"}, view_range:10000.0f, Tags:["decor","decor_example","decor_example_0"], transformation:{left_rotation:[0f,0f,0f,1f], right_rotation:[0f,0f,0f,1f], scale:[0.5f,0.5f,0.5f], translation:[2.0f,0.0f,0.0f]}}
+summon minecraft:block_display 6.0 5.0 19.0 {block_state:{id:"minecraft:orange_concrete"}, view_range:10000.0f, Tags:["decor","decor_example","decor_example_1"], transformation:{left_rotation:[0f,0f,0f,1f], right_rotation:[0f,0f,0f,1f], scale:[0.5f,0.5f,0.5f], translation:[0.0f,0.0f,2.0f]}}
+summon minecraft:block_display 6.0 5.0 19.0 {block_state:{id:"minecraft:purple_concrete"}, view_range:10000.0f, Tags:["decor","decor_example","decor_example_2"], transformation:{left_rotation:[0f,0f,0f,1f], right_rotation:[0f,0f,0f,1f], scale:[0.5f,0.5f,0.5f], translation:[-2.0f,0.0f,0.0f]}}
+summon minecraft:block_display 6.0 5.0 19.0 {block_state:{id:"minecraft:cyan_concrete"}, view_range:10000.0f, Tags:["decor","decor_example","decor_example_3"], transformation:{left_rotation:[0f,0f,0f,1f], right_rotation:[0f,0f,0f,1f], scale:[0.5f,0.5f,0.5f], translation:[0.0f,0.0f,-2.0f]}}
 
 # 时钟置 1（= 演出第 1 刻）→ 立刻出第 1 帧 → 启动自链（之后每刻由 tick 自己接着 schedule）
 scoreboard players set #decor_example decor_t 1

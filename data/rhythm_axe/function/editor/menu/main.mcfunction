@@ -102,13 +102,13 @@ data modify storage rhythm_axe:prop cursor set from storage rhythm_axe:maps.edit
 function rhythm_axe:editor/menu/progress/line with storage rhythm_axe:prop
 data remove storage rhythm_axe:prop cursor
 
-tellraw @s [{"text":"── 试听 ────────────────","color":"dark_gray"}]
+tellraw @s [{"text":"── 试玩 ────────────────","color":"dark_gray"}]
 # 节拍器行：节拍器开关 + 判定开关 + 播放进度「当前刻/最终刻」（刻数用 #prog_head / #prog_end，由 progress/line 算好）
 # 26.x 下 if data ... value 1b 解析报错 → 用复合标签 {metronome:1b} 判断
 data modify storage rhythm_axe:prop met set value '{"text":"【节拍器：关】","color":"gray","click_event":{"action":"run_command","command":"/trigger editor_click set 10501"},"hover_event":{"action":"show_text","value":"点击开启节拍器"}}'
 execute if data storage rhythm_axe:maps.editor {metronome:1b} run data modify storage rhythm_axe:prop met set value '{"text":"【节拍器：开】","color":"green","click_event":{"action":"run_command","command":"/trigger editor_click set 10501"},"hover_event":{"action":"show_text","value":"点击关闭节拍器"}}'
-# 游玩测试开关（值 10502，与节拍器同行）：开=试听时按真实游玩语义判定（需命中/看向/点击）；关=自动预览（等同 auto）
-data modify storage rhythm_axe:prop jm set value '{"text":"【游玩测试：关】","color":"gray","click_event":{"action":"run_command","command":"/trigger editor_click set 10502"},"hover_event":{"action":"show_text","value":"当前：试听时音符自动判定（等同 auto）。点击开启【游玩测试】——像真实游玩一样要命中/看向/点击"}}'
+# 游玩测试开关（值 10502，与节拍器同行）：开=试玩时按真实游玩语义判定（需命中/看向/点击）；关=自动预览（等同 auto）
+data modify storage rhythm_axe:prop jm set value '{"text":"【游玩测试：关】","color":"gray","click_event":{"action":"run_command","command":"/trigger editor_click set 10502"},"hover_event":{"action":"show_text","value":"当前：试玩时音符自动判定（等同 auto）。点击开启【游玩测试】——像真实游玩一样要命中/看向/点击"}}'
 execute if score editor_note_judge options matches 1 run data modify storage rhythm_axe:prop jm set value '{"text":"【游玩测试：开】","color":"green","click_event":{"action":"run_command","command":"/trigger editor_click set 10502"},"hover_event":{"action":"show_text","value":"当前：【游玩测试】进行中——音符要在判定窗内被命中/看向/点击才播音符事件（不计成绩/连击）。点击关闭"}}'
 data modify storage rhythm_axe:prop end set value '{"text":" / ","color":"gray"},{"score":{"name":"#prog_end","objective":"editor"},"color":"white"},{"text":" 刻","color":"gray"}'
 execute unless score #prog_end editor matches 1.. run data modify storage rhythm_axe:prop end set value '{"text":" / ","color":"gray"},{"text":"未定义","color":"red"},{"text":" 刻","color":"gray"}'
@@ -134,7 +134,7 @@ data remove storage rhythm_axe:prop mus
 # ★【事件播放】（10701）= options.editor_play_events：同时管【谱面事件点 events[]】与【音符击打事件 hit_events】
 # ★【音符聊天反馈】（10702）= options.feedback_chat、【音符hotbar反馈】（10703）= options.feedback_actionbar
 # 先写「关」再按分值覆盖为「开」：即使计分项未定义也不会误显示为开
-data modify storage rhythm_axe:prop ep set value '{"text":"【事件播放：关】","color":"gray","click_event":{"action":"run_command","command":"/trigger editor_click set 10701"},"hover_event":{"action":"show_text","value":"当前已关闭：试听经过事件点不执行 events[]，经过音符判定时刻不执行 hit_events。点击开启"}}'
+data modify storage rhythm_axe:prop ep set value '{"text":"【事件播放：关】","color":"gray","click_event":{"action":"run_command","command":"/trigger editor_click set 10701"},"hover_event":{"action":"show_text","value":"当前已关闭：试玩经过事件点不执行 events[]，经过音符判定时刻不执行 hit_events。点击开启"}}'
 execute if score editor_play_events options matches 1 run data modify storage rhythm_axe:prop ep set value '{"text":"【事件播放：开】","color":"green","click_event":{"action":"run_command","command":"/trigger editor_click set 10701"},"hover_event":{"action":"show_text","value":"启用谱面时间播放与音符击打事件"}}'
 data modify storage rhythm_axe:prop fc set value '{"text":"【音符聊天反馈：关】","color":"gray","click_event":{"action":"run_command","command":"/trigger editor_click set 10702"},"hover_event":{"action":"show_text","value":"当前已关闭：音符判定反馈不显示在聊天栏。点击开启"}}'
 execute if score feedback_chat options matches 1 run data modify storage rhythm_axe:prop fc set value '{"text":"【音符聊天反馈：开】","color":"green","click_event":{"action":"run_command","command":"/trigger editor_click set 10702"},"hover_event":{"action":"show_text","value":"音符判定反馈（Bad/Good/Perfect/Miss）显示在聊天栏；与游玩共用 options.feedback_chat"}}'
@@ -160,7 +160,7 @@ tellraw @s [\
 tellraw @s [{"text":"（修改经面板暂存，【保存谱面】才写入谱面）","color":"gray","italic":true}]
 # 行110：全局音乐偏移（2026-10-17 新增；与设置面板页 0 行 127 是**同一个** options.music_offset）
 #   外观照搬设置面板：[-5][-1] 值 [+1][+5] 【输入数值】；按钮 11001..11005 由 panel1 处理
-#   含义：附加在每次音乐播放上的设备延迟补偿（ms，正=音乐延后、负=音乐提前）；编辑器试听与正式游玩都生效
+#   含义：附加在每次音乐播放上的设备延迟补偿（ms，正=音乐延后、负=音乐提前）；编辑器试玩与正式游玩都生效
 data modify storage rhythm_axe:prop off_label set value "全局音乐偏移"
 data modify storage rhythm_axe:prop off_lo set value -500
 data modify storage rhythm_axe:prop off_hi set value 500

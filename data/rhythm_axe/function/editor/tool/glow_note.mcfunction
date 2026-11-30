@@ -4,7 +4,7 @@
 #   而且「没手持工具就 kill 全部」会把别人的光标一起删掉（表现为「自己看不见黄色玻璃」）。
 #   ⇒ 按身份各管各的。清理由 tick.mcfunction 的存活标记统一负责（本刻没被认领的玻璃会被杀），
 #      所以本文件不需要 kill —— 没手持 / 下线 / 被踢 都会自动不认领。
-$execute if data entity @s SelectedItem.components."minecraft:custom_data".editor_tool_note unless entity @e[tag=glow_$(gid)] run summon item_display ~ ~-1 ~ {item:{id:"minecraft:yellow_stained_glass",count:1},Tags:["editor_tool_glow","glow_$(gid)"],Glowing:1b,glow_color_override:16776960,brightness:{block:15,sky:15},transformation:{translation:[0f,1f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],scale:[1.01f,1.01f,1.01f]}}
+$execute if data entity @s SelectedItem.components."minecraft:custom_data".editor_tool_note unless entity @e[tag=glow_$(gid)] run summon item_display ~ ~-1 ~ {item:{id:"minecraft:yellow_stained_glass",count:1},Tags:["editor_tool_glow","glow_$(gid)"],Glowing:1b,glow_color_override:16776960i,brightness:{block:15,sky:15},transformation:{translation:[0f,1f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],scale:[1.01f,1.01f,1.01f]}}
 $execute if data entity @s SelectedItem.components."minecraft:custom_data".editor_tool_note run tag @e[tag=glow_$(gid)] add glow_alive
 # ★ 2026-10-29：实体 Pos 比视觉位置低 1 格（translation:[0,1,0] 补偿）—— 防止点到 Axiom 的展示实体小工具（它按实体 Pos 选实体）
 #   注意：

@@ -1,11 +1,11 @@
 {
-    "condition": "entity_properties",
-    "entity": "this",
-    "predicate": {
-        "minecraft:type_specific/player": {
-            "looking_at": {
-                "nbt": "{Tags:[\"to_be_looked_at\"]}"
-            }
-        }
+  "entity": "this",
+  "predicate": {
+    "minecraft:type_specific/player": {
+      "looking_at": {
+        "nbt": "{Tags:[\"to_be_looked_at\"]}"
+      }
     }
+  },
+  "type": "minecraft:entity_properties"
 }

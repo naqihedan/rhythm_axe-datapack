@@ -313,7 +313,7 @@ execute unless score select_grid tool_opt matches 0..3 run scoreboard players se
 # 编辑器判定缩放镜像（#ed_scale：真实判定窗口用；由 visual/refresh 的 judge/scale_sync 与 playback/advance_ 维护）
 #   此处兜底为 1，避免"刚进编辑器还没 refresh"时窗口为 0 → 音符一出生就被判 miss
 scoreboard players set #ed_scale editor 1
-# ★ 新增设置项兜底：options.editor_note_judge（编辑器试听＝音符真实判定）默认开。
+# ★ 新增设置项兜底：options.editor_note_judge（编辑器试玩＝音符真实判定）默认开。
 #   老存档 options_initialized 已置 1 ⇒ options/reset_options 不会再跑，故必须在此兜底；
 #   仅在未定义时写入，不覆盖玩家在【判定：开/关】按钮上的改动
 execute unless score editor_note_judge options matches 0..1 run scoreboard players set editor_note_judge options 1

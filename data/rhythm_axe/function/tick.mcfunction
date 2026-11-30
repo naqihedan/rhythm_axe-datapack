@@ -60,5 +60,5 @@ execute as @a[tag=editor_active] at @s run function rhythm_axe:editor/tool/offha
 # ========== 手持挥砍动画：逐帧切换主手 item_model ==========
 execute as @a[tag=Swing] run function rhythm_axe:utilization/swing_item/tick
 # ========== 手持挥舞动画：空闲时也循环写（拿着斧头就写，保持客户端下坠状态，详见 swing_item/idle） ==========
-execute as @a[tag=!Swing] if items entity @s weapon.mainhand *[minecraft:custom_data~{rhythm_axe:1}] run function rhythm_axe:utilization/swing_item/idle
+execute as @a[tag=!Swing] if items entity @s weapon.mainhand *[minecraft:custom_data~{rhythm_axe:1b}] run function rhythm_axe:utilization/swing_item/idle
 

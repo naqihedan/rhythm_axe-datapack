@@ -7,7 +7,7 @@
 #   这会和帧里预加的 +COMPENSATION_Y 失去抵消，斧头会被顶到悬空
 # ★ 预热同理：那几刻也要保持“在变”
 # 手持物品不再是斧头（中途换物品）→ 立即收尾并终止本 tick
-execute unless items entity @s weapon.mainhand *[minecraft:custom_data~{rhythm_axe:1}] run return run function rhythm_axe:utilization/swing_item/end
+execute unless items entity @s weapon.mainhand *[minecraft:custom_data~{rhythm_axe:1b}] run return run function rhythm_axe:utilization/swing_item/end
 # ★ 诊断（debug_output >= 1）：每刻打印 帧号/总帧数/定格交替标志，用来判断定格到底有没有在写
 #   开： /scoreboard players set debug_output options 1    关： set ... 0
 #   伴随提醒：定格期会一直刷屏，看几秒就关掉

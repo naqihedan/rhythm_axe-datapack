@@ -422,7 +422,7 @@ $execute if score #note_type play_state matches 4 run data merge entity @e[tag=$
 # ★ 2026-10-20 线性混凝土出生隐藏（对齐普通线性音符惯例）：出生提前 2 刻的等待期 item=air 不可见，
 #   seg1_merge（= 编辑器出生刻）恢复 item → 长条薄片恰在编辑器出生刻出现，与编辑器视觉一致
 $execute if score #note_type play_state matches 3 run execute as @e[tag=$(mapid)_n$(id),type=item_display,limit=1] if score @s note_c_power matches 1 run data modify entity @s data.note_show set from entity @s item
-$execute if score #note_type play_state matches 3 run execute as @e[tag=$(mapid)_n$(id),type=item_display,limit=1] if score @s note_c_power matches 1 run data modify entity @s item set value {id:"minecraft:air",Count:1b}
+$execute if score #note_type play_state matches 3 run execute as @e[tag=$(mapid)_n$(id),type=item_display,limit=1] if score @s note_c_power matches 1 run data modify entity @s item set value {}
 $execute if score #note_type play_state matches 3 run execute as @e[tag=$(mapid)_n$(id),type=item_display,limit=1] if score @s note_c_power matches 1 run function rhythm_axe:play/note/concrete/seg1_client
 $execute if score #note_type play_state matches 3 run execute as @e[tag=$(mapid)_n$(id),type=item_display,limit=1] unless score @s note_c_power matches 1 run function rhythm_axe:play/note/concrete/init
 # 玻璃接入 display_animation：非线性（幂次 ≠1）或 dur=0（无后段）→ 启动段①（到位；tick 推进段②穿过后段）
@@ -518,9 +518,9 @@ $execute if score #note_type play_state matches 4 if score #ANIM_POWER display_c
 #   时会把 scale 从 0 插值到 size → 音符「从小到大」放大 bug。改为出生时把实际 item 暂存到 note_show，item 设 air（不可见），
 #   motion/start（active=4）时恢复 item=方块 → scale 恒定不插值，音符在出生位置隐藏、4 刻后瞬间出现。
 $execute unless score #note_type play_state matches 3 unless score #note_type play_state matches 4 if score #ANIM_POWER display_calc matches 1 run execute as @e[tag=$(mapid)_n$(id),type=item_display,limit=1] run data modify entity @s data.note_show set from entity @s item
-$execute unless score #note_type play_state matches 3 unless score #note_type play_state matches 4 if score #ANIM_POWER display_calc matches 1 run data modify entity @e[tag=$(mapid)_n$(id),type=item_display,limit=1] item set value {id:"minecraft:air",Count:1b}
+$execute unless score #note_type play_state matches 3 unless score #note_type play_state matches 4 if score #ANIM_POWER display_calc matches 1 run data modify entity @e[tag=$(mapid)_n$(id),type=item_display,limit=1] item set value {}
 $execute if score #note_type play_state matches 4 if score #ANIM_POWER display_calc matches 1 if score #dur display_calc matches 1.. run execute as @e[tag=$(mapid)_n$(id),type=item_display,limit=1] run data modify entity @s data.note_show set from entity @s item
-$execute if score #note_type play_state matches 4 if score #ANIM_POWER display_calc matches 1 if score #dur display_calc matches 1.. run data modify entity @e[tag=$(mapid)_n$(id),type=item_display,limit=1] item set value {id:"minecraft:air",Count:1b}
+$execute if score #note_type play_state matches 4 if score #ANIM_POWER display_calc matches 1 if score #dur display_calc matches 1.. run data modify entity @e[tag=$(mapid)_n$(id),type=item_display,limit=1] item set value {}
 # ---- 调用统一初始化（motion/init：记录 D/end/scale 终点/进度 + 打 pending；参数改由 motion/start 与终点同刻下发）----
 # 普通 0/1/2 纯线性（幂次 1）→ 客户端插值
 $execute unless score #note_type play_state matches 3 unless score #note_type play_state matches 4 if score #ANIM_POWER display_calc matches 1 run execute as @e[tag=$(mapid)_n$(id),type=item_display,limit=1] run function rhythm_axe:play/note/motion/init

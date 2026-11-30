@@ -1,4 +1,4 @@
-# 执行退出：停试听、复位 tick rate、移除编辑标签、清空状态、清编辑器音符实体、提示
+# 执行退出：停试玩、复位 tick rate、移除编辑标签、清空状态、清编辑器音符实体、提示
 # ★ 播放中退出：必须停音乐 + 复位 tick rate（放在 clear_state 之前、editor_active 还在时）
 #   2026-09-19 补——此前会残留继续播放的音乐与缩放后的 tick rate；四条退出路径都走本文件
 #   （暂停时的 tick rate 复位由 playback/pause 负责）

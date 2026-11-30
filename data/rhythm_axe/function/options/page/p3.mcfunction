@@ -126,7 +126,7 @@ data modify storage rhythm_axe:op_ui bhi set value 15202
 function rhythm_axe:options/num_row with storage rhythm_axe:op_ui
 
 # 行 153 音乐自动对齐游戏（布尔，默认开；2026-09-29 由「编辑器音乐自动对齐」+「游玩音乐自动对齐」
-#   合并而来 —— 一个开关同时管编辑器试听与正式游玩；mod 侧 MusicTime 读 options.audio_align）
+#   合并而来 —— 一个开关同时管编辑器试玩与正式游玩；mod 侧 MusicTime 读 options.audio_align）
 data modify storage rhythm_axe:op_ui label set value "音乐自动对齐游戏"
 data modify storage rhythm_axe:op_ui key set value "audio_align"
 data modify storage rhythm_axe:op_ui obj set value "options"

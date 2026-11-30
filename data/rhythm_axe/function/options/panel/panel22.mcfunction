@@ -67,10 +67,10 @@ execute if score #menu_value menu matches 13101 run function rhythm_axe:options/
 execute if score #menu_value menu matches 17001 run function rhythm_axe:options/toggle {key:"auto",obj:"mods"}
 
 # ==================== 页 2 编辑器（行 132~141）====================
-# 132 编辑器试听真实判定
+# 132 编辑器试玩真实判定
 execute if score #menu_value menu matches 13201 run function rhythm_axe:options/toggle {key:"editor_note_judge",obj:"options"}
 execute if score #menu_value menu matches 13201 if data storage rhythm_axe:maps.editor {playing:1b} run function rhythm_axe:editor/refresh
-# 133 编辑器试听事件播放
+# 133 编辑器试玩事件播放
 execute if score #menu_value menu matches 13301 run function rhythm_axe:options/toggle {key:"editor_play_events",obj:"options"}
 # 134 【已废弃 2026-09-29】时间轴显示长度：该设置从未被读取（实际长度由客户端按屏幕上报）
 #   整项移除 ⇒ 13401/13402 无分支（留空不重排，守卫范围仍涵盖 134xx 无影响）
@@ -118,7 +118,7 @@ execute if score #menu_value menu matches 15102 run function rhythm_axe:options/
 # 152 伤害扣血冷却（0..200；2026-09-29 从页 0 行 131 挪来）
 execute if score #menu_value menu matches 15201 run function rhythm_axe:options/step {key:"damage_cooldown",delta:-1,min:0,max:200}
 execute if score #menu_value menu matches 15202 run function rhythm_axe:options/step {key:"damage_cooldown",delta:1,min:0,max:200}
-# 153 音乐自动对齐游戏（编辑器试听 + 正式游玩共用；2026-09-29 由 138/139 合并而来）
+# 153 音乐自动对齐游戏（编辑器试玩 + 正式游玩共用；2026-09-29 由 138/139 合并而来）
 execute if score #menu_value menu matches 15301 run function rhythm_axe:options/toggle {key:"audio_align",obj:"options"}
 
 # ==================== 改动后重绘 ====================

@@ -5,5 +5,5 @@
 #   旋转 = left_rotation；缩放倍数 = **三轴各自** scale[n] × 4（默认 0.25 ⇒ ×1 不缩放；某轴 0.5 ⇒ 该轴 ×2；每轴上限 ×4）
 # ★ 发光颜色跟随状态：自动（红色 16733525）/ 手动（蓝色 5592575）—— 手动时由 anchor_sync 改蓝，本函数只在自动模式被调用所以恒写红
 # 独立 tag：editor_anchor（不带 editor_note → 不会被 refresh/列表/清理逻辑误伤）
-execute as @a[tag=editor_active,limit=1] at @s unless entity @e[tag=editor_anchor] run summon item_display ~ ~ ~ {item:{id:"minecraft:chain_command_block",count:1},Tags:["editor_anchor"],Glowing:1b,glow_color_override:16733525,brightness:{block:15,sky:15},transformation:{translation:[0.0,0.0,0.0],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],scale:[0.25f,0.25f,0.25f]}}
+execute as @a[tag=editor_active,limit=1] at @s unless entity @e[tag=editor_anchor] run summon item_display ~ ~ ~ {item:{id:"minecraft:chain_command_block",count:1},Tags:["editor_anchor"],Glowing:1b,glow_color_override:16733525i,brightness:{block:15,sky:15},transformation:{translation:[0.0,0.0,0.0],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],scale:[0.25f,0.25f,0.25f]}}
 execute as @e[tag=editor_anchor,type=item_display] run function rhythm_axe:editor/menu/note/anchor/anchor_move

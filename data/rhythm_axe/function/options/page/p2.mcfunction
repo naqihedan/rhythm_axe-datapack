@@ -4,15 +4,15 @@
 # 参数经 storage rhythm_axe:op_ui 传入（生成器是宏，见各自文件头注释）
 # ⚠️ 分类名（分节线）固定放在**本页最后一个设置项之后、页脚之前**，见文件末尾。
 
-# 行 132 编辑器试听真实判定（布尔）
-data modify storage rhythm_axe:op_ui label set value "试听真实判定"
+# 行 132 编辑器试玩真实判定（布尔）
+data modify storage rhythm_axe:op_ui label set value "试玩真实判定"
 data modify storage rhythm_axe:op_ui key set value "editor_note_judge"
 data modify storage rhythm_axe:op_ui obj set value "options"
 data modify storage rhythm_axe:op_ui blo set value 13201
 function rhythm_axe:options/bool_row with storage rhythm_axe:op_ui
 
-# 行 133 编辑器试听事件播放（布尔）
-data modify storage rhythm_axe:op_ui label set value "试听事件播放"
+# 行 133 编辑器试玩事件播放（布尔）
+data modify storage rhythm_axe:op_ui label set value "试玩事件播放"
 data modify storage rhythm_axe:op_ui key set value "editor_play_events"
 data modify storage rhythm_axe:op_ui obj set value "options"
 data modify storage rhythm_axe:op_ui blo set value 13301

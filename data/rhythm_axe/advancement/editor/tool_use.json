@@ -4,12 +4,15 @@
       "trigger": "consume_item",
       "conditions": {
         "item": {
+          "type": "minecraft:match_tool",
+          "predicate": {
             "predicates": {
-              "custom_data":{ 
-                "editor_tool":true
+              "custom_data": {
+                "editor_tool": true
               }
             }
           }
+        }
       }
     }
   },

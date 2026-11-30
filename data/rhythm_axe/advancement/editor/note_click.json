@@ -4,7 +4,11 @@
       "trigger": "minecraft:player_hurt_entity",
       "conditions": {
         "entity": {
-          "minecraft:entity_type": "minecraft:interaction"
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "minecraft:interaction"
+          }
         }
       }
     }
@@ -13,4 +17,3 @@
     "function": "rhythm_axe:editor/tool/note_click"
   }
 }
-
