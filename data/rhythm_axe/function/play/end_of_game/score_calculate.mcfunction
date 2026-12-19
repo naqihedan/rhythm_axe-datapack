@@ -73,6 +73,7 @@ execute store result storage rhythm_axe:prop health int 1 run scoreboard players
 data modify storage rhythm_axe:prop write set value 1b
 execute if score auto play_state matches 1 run data modify storage rhythm_axe:prop write set value 0b
 execute unless data storage rhythm_axe:runtime {finished:1b} run data modify storage rhythm_axe:prop write set value 0b
+data modify storage rhythm_axe:rating_tmp results set value {}
 function rhythm_axe:play/highscore/write_all with storage rhythm_axe:prop
 execute unless data storage rhythm_axe:runtime {finished:1b} run tellraw @a [{"text":"[排行榜] ","color":"gold"},{"text":"谱面没跑完（中途结束），本局成绩不予记录","color":"yellow"}]
 data remove storage rhythm_axe:prop mapid

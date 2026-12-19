@@ -11,9 +11,9 @@
 # 行110 人数 11001/11002；行111 血量 11101/11102；行112 进度条色 11201/11202
 # 行113 用玩家 11301 位置 / 11302 角度 / 11303 对齐方块中心（XZ）；行114 保存11401 / 取消11402
 # map_panel_open 设 current_panel=2。
-# 入口白名单守卫（值域 10000..11499 覆盖本面板全部按钮）
-execute unless score #click_value editor matches 10000..11499 run function rhythm_axe:editor/menu/wrong_panel
-execute unless score #click_value editor matches 10000..11499 run return fail
+# 入口白名单守卫（值域 10000..11499 和定数 11521..11526）
+execute unless score #click_value editor matches 10000..11499 unless score #click_value editor matches 11521..11526 run function rhythm_axe:editor/menu/wrong_panel
+execute unless score #click_value editor matches 10000..11499 unless score #click_value editor matches 11521..11526 run return fail
 
 # —— 文本输入（每字段一个按钮，列码 01；同一行再挂一个字段时用列码 02，如 10102）——
 execute if score #click_value editor matches 10001 run function rhythm_axe:editor/menu/dialog/dialog_open_title
@@ -127,3 +127,13 @@ execute if score #click_value editor matches 11402 run function rhythm_axe:edito
 execute if score #click_value editor matches 11403 run function rhythm_axe:editor/menu/map/ops/map_title_reset_ask
 
 # —— 行108【整理音符顺序】：2026-09-15 迁到主菜单（值不变 10801）→ 分支见 panel1
+
+# 定数行（跳过共用组 11501..11515）
+execute if score #click_value editor matches 11521..11524 run function rhythm_axe:rating/adjust
+execute if score #click_value editor matches 11525 run dialog show @s rhythm_axe:editor_rating
+execute if score #click_value editor matches 11526 run function rhythm_axe:rating/adjust
+
+# 行 114 的 04～09 已用于面板 18。翻页只刷新，不重建暂存副本。
+execute if score #click_value editor matches 11410 run data modify storage rhythm_axe:maps.editor map_settings_page set value 1
+execute if score #click_value editor matches 11411 run data modify storage rhythm_axe:maps.editor map_settings_page set value 2
+execute if score #click_value editor matches 11410..11411 run function rhythm_axe:editor/menu/map/panel/map_panel_refresh

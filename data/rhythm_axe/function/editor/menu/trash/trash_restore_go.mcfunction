@@ -32,6 +32,7 @@ $data remove storage rhythm_axe:maps.$(mapid) spawn_yaw
 $data remove storage rhythm_axe:maps.$(mapid) spawn_pitch
 $data remove storage rhythm_axe:maps.$(mapid) player_count
 $data remove storage rhythm_axe:maps.$(mapid) health
+$data remove storage rhythm_axe:maps.$(mapid) rating_constant
 $data remove storage rhythm_axe:maps.$(mapid) end_time
 $data remove storage rhythm_axe:maps.$(mapid) highest_score
 $data remove storage rhythm_axe:maps.$(mapid) progress_color
@@ -46,5 +47,6 @@ $data remove storage rhythm_axe:maps.$(mapid) mapid
 $data remove storage rhythm_axe:maps trash[$(index)]
 # ★ 2026-09-19 谱面索引入队：还原 = 重新出现在大厅【谱面总表】里
 $function rhythm_axe:maps/index/index_add {mapid:"$(mapid)"}
+function rhythm_axe:rating/rebuild
 $tellraw @s [{"text":"已还原谱面","color":"green"},{"text":"$(mapid)","color":"aqua"}]
 function rhythm_axe:editor/menu/trash/trash_panel_open

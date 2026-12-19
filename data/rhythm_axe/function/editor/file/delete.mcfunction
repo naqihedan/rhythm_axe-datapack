@@ -30,6 +30,7 @@ $execute if data storage rhythm_axe:maps.$(mapid) id run data remove storage rhy
 $execute if data storage rhythm_axe:maps.$(mapid) id run data remove storage rhythm_axe:maps.$(mapid) spawn_pitch
 $execute if data storage rhythm_axe:maps.$(mapid) id run data remove storage rhythm_axe:maps.$(mapid) player_count
 $execute if data storage rhythm_axe:maps.$(mapid) id run data remove storage rhythm_axe:maps.$(mapid) health
+$execute if data storage rhythm_axe:maps.$(mapid) id run data remove storage rhythm_axe:maps.$(mapid) rating_constant
 $execute if data storage rhythm_axe:maps.$(mapid) id run data remove storage rhythm_axe:maps.$(mapid) end_time
 $execute if data storage rhythm_axe:maps.$(mapid) id run data remove storage rhythm_axe:maps.$(mapid) highest_score
 $execute if data storage rhythm_axe:maps.$(mapid) id run data remove storage rhythm_axe:maps.$(mapid) notes
@@ -39,4 +40,5 @@ $execute if data storage rhythm_axe:maps.$(mapid) id run data remove storage rhy
 $execute if data storage rhythm_axe:maps.$(mapid) id run data remove storage rhythm_axe:maps.$(mapid) id
 # ★ 2026-09-19 谱面索引出队：进了回收站就不再出现在大厅【谱面总表】里
 $function rhythm_axe:maps/index/index_remove {mapid:"$(mapid)"}
+function rhythm_axe:rating/rebuild
 $tellraw @s [{"text":"[编辑器] 谱面已移入回收站：","color":"green"},{"text":"$(mapid)","color":"aqua"}]

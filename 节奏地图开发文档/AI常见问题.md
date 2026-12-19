@@ -149,13 +149,13 @@
 - **删除确认的判定标准（2026-10-01 用户确定）**：只给**会造成不可恢复后果**的删除加原生确认框（删谱面 / 回收站彻底删 / 回收站覆盖还原 / 排行榜删成绩）；
   编辑器内可【撤销】的编辑型删除（时间点、事件、音符）**一律直接删，不要加框**（历史上有过“统一加框”又回退的经历）。
   加框的三件套：入口写 `maps.editor.pending_del`（`kind`/`detail`/`cursor`/`index`/`mapid`）→ `editor/menu/ops/confirm_delete`（**内联建框 + 把 detail 拼进正文**）→ 【删除】跑 `ops/do_delete`（按 kind 分发）。详见《编辑器.md》的《删除的二次确认》。
-  - 顺带：`/reload` 会把 `map_list.open` 清空（`load.mcfunction` 重置菜单态）⇒ 用桥接测菜单按钮前要先 `data modify storage rhythm_axe:map_list open set value 1b`，否则 `menu/consume` 在「菜单没开着」的守卫处直接 `return fail`，表现得像「按钮没反应」。
+  - 顺带：`/reload` 会把 `map_list.open` 清空（`load/ui_cleanup.mcfunction` 重置菜单态）⇒ 用桥接测菜单按钮前要先 `data modify storage rhythm_axe:map_list open set value 1b`，否则 `menu/consume` 在「菜单没开着」的守卫处直接 `return fail`，表现得像「按钮没反应」。
 
 - **原生确认框（`minecraft:confirmation`）的结构**（2026-10-01 从 `ConfirmationDialog.MAP_CODEC` 核出来，实测可用）：顶层就是 `common`（`title` / `body` / `inputs` / `can_close_with_escape` / `pause` / `after_action`）拍平 + `yes` / `no` 两个 `ActionButton`；
   `ActionButton` = `label` + `tooltip` + `width` + `action`（`{"type":"run_command","command":"/function …"}`）。**不需要 `exit_action`**（那是 `multi_action` / `dialog_list` 才有的）。
   - 判断某类型支持哪些字段的可靠办法：从 loom 缓存的 `minecraft-common.jar` 里读类字段（见「排查手法」）——`DialogTypes` 里能查到 `notice/server_links/dialog_list/multi_action/confirmation` 这五种类型名。
 
-- **`/reload` 和「重进存档」跑的是同一个 `load.mcfunction`**（`#minecraft:load`）：想知道「重载会不会丢东西」只看这一个文件。它**只覆盖**三类东西（const 常量、objective 注册、菜单/编辑器临时态）＋**两类清理**（`kill @e[tag=note]`、`clear_note_scores` 把 `note_*` 全 `reset *`）；`maps.*`（谱面）、`maps.editor`（编辑器会话）、`runtime`、`options`、队伍、玩家 tag **都保留**。
+- **`/reload` 和「重进存档」跑的是同一个 `load.mcfunction`**（`#minecraft:load`）：想知道「重载会不会丢东西」看这个文件，**但它只做按顺序调度** —— 超过十行的段已拆到 `data/rhythm_axe/function/load/`（`load/const`、`load/gamerule`、`load/entity_cleanup` …）。它**只覆盖**三类东西（const 常量、objective 注册、菜单/编辑器临时态）＋**两类清理**（`kill @e[tag=note]`、`clear_note_scores` 把 `note_*` 全 `reset *`）；`maps.*`（谱面）、`maps.editor`（编辑器会话）、`runtime`、`options`、队伍、玩家 tag **都保留**。
   - ★ 2026-09-29 起，`load` 开头先算 `#keep_run`（`is_running == 1` 且有 `runtime.notes`）⇒ **正有一局在跑时跳过上面所有「清游玩状态」的动作**（连 `play/feedback/init` 的反馈表重建也跳），`/reload` 因此不再打断游玩；配套 `play/main_loop` 顶部加了「本刻已跑过 → `return fail`」的同刻去重（防止载入兜底补挂的第二条链把 `time` 每刻 +2）。
   - ⚠️ **没有局在跑时，反馈表仍会被 `play/feedback/init` 整表重建**：游戏内（面板 12/13）改的全局击打音效/视效**不持久**，`/reload` 会冲回默认——内容以 `play/feedback/init.mcfunction` 为准。
 
@@ -218,11 +218,11 @@
 - **旧范围迁移后仍写一条大范围** → 跨多个新行的范围（如 `768..781`）必须按连续段拆成多条 `execute`。
 - **只查 `editor_click set` 就断言“改全了”** → 按钮值还有**三种**隐藏写法：①宏参数注入（`data modify storage rhythm_axe:prop <key> set value N` + 宏内 `editor_click set $(<key>)`，如位置三轴的 `bxm..bzp2`）；②宏拼接（`set 1128$(index)`）；③**计算型**（列表行按钮由记分板运算算出：`scoreboard players set #temp_cursor editor 600` + `*= 100` + `add 1600`，文件里**根本没有** `editor_click set <数字>`）。漏改的后果是守卫生效、按钮发旧号 ⇒ 点了提示“该按钮不属于当前面板”。全局审计：`python scripts\audit_injected_trigger_values.py` + `python scripts\scan_legacy_button_values.py`（后者专抓 ③）。
 - **忘更新文档**：改完 trigger 值要同步 `编辑器实现.md` 对应面板的表，否则下次照旧表加号必撞。
-- **点按钮后「世界里的音符消失 / 列表按钮少一截」，但数据是对的** → 十有八九是**同一条命令链超上限被截断**（日志搜 `Command execution stopped due to limit`）。上限 `maxCommandChainLength`（`gamerule max_command_sequence_length`，写死在 `data/rhythm_axe/function/load.mcfunction`）**2026-09-12 已由 200000 提高到 1000000**——那时谱面涨到 ~580 音符，`refresh`（整表重建视觉）和列表渲染**各自**就接近 20 万条命令，「操作 + refresh + 面板渲染」同刻必然被截断，属于正常操作踩坑，不再当异常。
+- **点按钮后「世界里的音符消失 / 列表按钮少一截」，但数据是对的** → 十有八九是**同一条命令链超上限被截断**（日志搜 `Command execution stopped due to limit`）。上限 `maxCommandChainLength`（`gamerule max_command_sequence_length`，写死在 `data/rhythm_axe/function/load/gamerule.mcfunction`）**2026-09-12 已由 200000 提高到 1000000**——那时谱面涨到 ~580 音符，`refresh`（整表重建视觉）和列表渲染**各自**就接近 20 万条命令，「操作 + refresh + 面板渲染」同刻必然被截断，属于正常操作踩坑，不再当异常。
 - **宏函数「少一个宏参」= 整个函数静默不执行**：`#arg:a,b` 而调用方只写了 `prop.a`（`b` 在计分板里）→ 调用方会失败，连函数第一行 `scoreboard players set ...` 都不跑，表现是「点了没反应、日志里什么都没有」。教训：**能被宏参数化的才放宏参，已经在计分板/数组里的就直接用计分板读**（`editor/util/op_announce` 原来把音符数当宏参，改成读 `#op_count` 就正常了）。
 - **加减（`±`）按钮「点了没反应」先查 delta 中转**：6 个 ± 助手（`map_adjust` / `map_int_adjust` / `map_spawn_adjust` / `map_progress_color` / `note_pos_adjust` / `timing_panel_adjust`）统一用
   `scoreboard players set #delta editor $(delta)` + `scoreboard players operation #temp editor += #delta editor` 中转。**别退回这两种写法**：
-  ① `+= $(delta) const` —— `const` 表（`load.mcfunction`）里**没有该值**时源分数按 0 算 ⇒ 按钮**静默空操作**（2026-10-01「预览时长 −」的 `-20` 不在表里，就是这样坏的）；
+  ① `+= $(delta) const` —— `const` 表（`load/const.mcfunction`）里**没有该值**时源分数按 0 算 ⇒ 按钮**静默空操作**（2026-10-01「预览时长 −」的 `-20` 不在表里，就是这样坏的）；
   ② `scoreboard players add` —— 26.2 的 `add` **不收负数**（报「整型数据不能小于0」）。
 - **>50 音符的重操作要「先提示、后干活」**：入口拆成 `<操作>`（前置：提示 + 分刻）/ `<操作>_go`（干活）/ `<操作>_next`（跨刻切回玩家上下文）三件套，提示用 `editor/util/op_announce with storage rhythm_axe:prop`（写 `prop.op_label` + 计分板 `#op_count`）。原因见上一条：同刻的 `tellraw` 玩家看不到。
 - **别在玩家正在游玩时做破坏性 bridge 测试**：模拟点击前先确认 `selection` / `current_panel`；像 `trigger editor_click set 8`（撤销）会**真的**回退玩家历史一步（实测把游标 49 退到 48）。优先选无副作用路径：直接调目标函数、或用「空选中」的守卫分支来验证。
@@ -237,7 +237,7 @@
   · 未分刻（故意）：`editor/tool/note_offset_go` —— 它 `refresh` 是单独一条链（实测不超限）、渲染的是单音符面板 O(1)，没有截断风险。
   · 规则：主操作（含 `refresh`）→ `schedule ..._finish_next 1t`（收尾/反馈）→ `schedule ..._return_next 1t`（面板或列表渲染）；
     `_next` 包装必须 `execute as @a[tag=editor_active]`（`schedule` 执行者是服务端、没有 `@s`），跨刻参数走计分板/storage。
-- **命令链上限**：`gamerule max_command_sequence_length` 已由 200000 提到 **1000000**（`load.mcfunction`）。提高后正常操作不会再撞线，
+- **命令链上限**：`gamerule max_command_sequence_length` 已由 200000 提到 **1000000**（`load/gamerule.mcfunction`）。提高后正常操作不会再撞线，
   这条上限从此只当**失控递归的报警线**；但「重活 + 渲染」仍不要同刻（同刻会卡顿，谱面再翻倍还会重现）。重活（整表 `refresh` 重建视觉、逐音符 `find_by_id`、列表渲染）不要和操作本身挤在同一 tick：把后续渲染 `schedule ... 1t`（`_next` 包装里必须 `execute as @a[tag=editor_active]`），或分刻处理。实例：`翻转时间`(11501) 曾因此把 `refresh` 的重建砍掉 → 音符在世界上消失、但 `notes[].time` 翻转正确。
 - **「顺序游标」型扫描/应用必须带兜底**：`selection` 的顺序是「按 notes 下标递增」时才成立（`sel_rebuild` 保证），但一旦乱序（历史数据、残留状态、上一步移过位置），顺序游标就会**静默漏掉音符**。所有这类叶子（`flip_scan_leaf` / `flip_apply_leaf` / `flip_pos_*` / `rotate_*` / `flip_start_*`）都要写「未命中 → `index` 置 0 再全扫一次」。漏掉的下场：min/max 只剩部分音符（`min == max` 时对称轴直接跑到 max，音符被翻到 `2·max−old` 飞出去）。
 - **重操作入口要清残留 prop + 空选中提前返回**：`#flip_total` / `prop.note_id` 这类「上一轮留下的值」会让后续扫描“找到”旧音符（`store result` 失败时分数/字段保留旧值，不会清零）。写法：入口先 `execute unless data storage rhythm_axe:maps.editor selection[0] run return fail`，再 `data remove` 掉 `note_id/found_index/index/insert_index/flip_cursor` 等。
@@ -273,7 +273,7 @@
     「一直把准星压在判定区域」在客机上反而更稳。用它做对照实验可快速确认是不是这个原因。
 - **回退过的判定箱必须「每个玩家退场前」还原**：`@a` 的遍历顺序是任意的，只在整段末尾还原的话，
   `#st_lag=0` 的房主若排在客机后面，就会拿客机回退过的位置去测。还原写在 `st_player` 末尾（见该文件注释）。
-- **修复新类型的 `note_*` 计分板要同步两处**：`load.mcfunction` 注册 + `utilization/clear_note_scores` 加一行 `reset *`
+- **修复新类型的 `note_*` 计分板要同步两处**：`load/objectives_*.mcfunction` 注册 + `utilization/clear_note_scores` 加一行 `reset *`
   （实体 `kill` 不会自动清计分项，漏了会永久堆积）。例如位置历史环的 `note_vis0..4_*` / `note_vis_ok` 共 16 项。
 - **判定箱位置相关的坑**：`st_probe` 里 `distance=..4.5` 量的是 **`at @s` 调用时捕获的执行位置**，
   不会因为之后改写实体 `Pos` 而更新；`st_mark` 是重新 `at @s`（量在回退后的位置上）⇒ 两处放宽值不同是有意为之。

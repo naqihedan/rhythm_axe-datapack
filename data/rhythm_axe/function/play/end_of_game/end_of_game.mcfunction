@@ -57,6 +57,8 @@ tick rate 20
 # ★ score_calculate 是宏函数（#arg: mapid），用 with storage 传参（读写谱面 storage 最高分）
 function rhythm_axe:play/end_of_game/score_calculate with storage rhythm_axe:runtime
 function rhythm_axe:play/end_of_game/result_display
+execute as @a run function rhythm_axe:rating/show
+data remove storage rhythm_axe:rating_tmp results
 # 清空 note_* 计分板残留计分项（remove+add 重建；已死亡音符的项 @e 选不中，只能重建清空）
 # ★ 必须放在结算之后：remove 的同一刻后续不能再引用这些计分板（见 clear_note_scores 头部注释）
 function rhythm_axe:utilization/clear_note_scores

@@ -20,6 +20,7 @@ $execute if data storage rhythm_axe:maps.$(old_mapid) id run data remove storage
 $execute if data storage rhythm_axe:maps.$(old_mapid) id run data remove storage rhythm_axe:maps.$(old_mapid) spawn_pitch
 $execute if data storage rhythm_axe:maps.$(old_mapid) id run data remove storage rhythm_axe:maps.$(old_mapid) player_count
 $execute if data storage rhythm_axe:maps.$(old_mapid) id run data remove storage rhythm_axe:maps.$(old_mapid) health
+$execute if data storage rhythm_axe:maps.$(old_mapid) id run data remove storage rhythm_axe:maps.$(old_mapid) rating_constant
 $execute if data storage rhythm_axe:maps.$(old_mapid) id run data remove storage rhythm_axe:maps.$(old_mapid) end_time
 $execute if data storage rhythm_axe:maps.$(old_mapid) id run data remove storage rhythm_axe:maps.$(old_mapid) highest_score
 $execute if data storage rhythm_axe:maps.$(old_mapid) id run data remove storage rhythm_axe:maps.$(old_mapid) notes
@@ -34,6 +35,7 @@ $data modify storage rhythm_axe:maps.editor mapid set value "$(new_mapid)"
 $function rhythm_axe:maps/index/index_rename {old:"$(old_mapid)",new:"$(new_mapid)"}
 # ★ 2026-09-30 排行榜数据随改名搬移（成绩按 mapid 当内层键存；不搬就会留在旧名字下）
 $function rhythm_axe:play/highscore/rename {old:"$(old_mapid)",new:"$(new_mapid)"}
+function rhythm_axe:rating/rebuild
 $tellraw @s [{"text":"[编辑器] 已修改谱面 id 为 ","color":"green"},{"text":"$(new_mapid)","color":"aqua"}]
 tellraw @s [{"text":"（改名不进撤销历史；如需改回原名，请再次修改谱面 id）","color":"gray","italic":true}]
-function rhythm_axe:editor/menu/map/panel/map_panel_open
+function rhythm_axe:editor/menu/map/panel/map_panel_refresh

@@ -5,9 +5,9 @@
 #   {"selector":"@p"} 会被展开为**已解析**组件：
 #     {text:"名字", insertion:"名字", click_event:{...}, hover_event:{action:"show_entity",id:"minecraft:player",uuid:[I;..],name:"名字"}}
 #   ⇒ 这是原版把「玩家名 + 稳定 UUID」写进 storage 的唯一途径。
-#   ⚠ 选择器 @p 相对「展示实体」（就在玩家脚下）解析；队友同格极罕见，可接受。
+#   只选择带有采集标记的当前玩家，避免多人同格时把成绩和 Rating 发给队友。
 tag @s add ra_id_probe
-execute at @s run summon minecraft:text_display ~ ~ ~ {Tags:["ra_id_tmp"],text:{selector:"@p"}}
+execute at @s run summon minecraft:text_display ~ ~ ~ {Tags:["ra_id_tmp"],text:{selector:"@a[tag=ra_id_probe,limit=1]"}}
 execute at @s run data modify storage rhythm_axe:runtime pid set from entity @e[type=text_display,tag=ra_id_tmp,limit=1] text
 kill @e[type=text_display,tag=ra_id_tmp]
 tag @s remove ra_id_probe

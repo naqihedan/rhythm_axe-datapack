@@ -7,6 +7,7 @@ data modify storage rhythm_axe:prop name set from storage rhythm_axe:lb del.name
 # 摘名单必须一起做：留着孤儿 key 会让排行榜把它算进人数、取分时为 0
 function rhythm_axe:map_list/lb/del_rebuild with storage rhythm_axe:prop
 function rhythm_axe:play/highscore/clear_del with storage rhythm_axe:prop
+function rhythm_axe:rating/rebuild
 data remove storage rhythm_axe:lb del
 function rhythm_axe:map_list/lb/del_feedback with storage rhythm_axe:prop
 data remove storage rhythm_axe:prop key

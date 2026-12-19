@@ -1,3 +1,8 @@
+# 导入界面释放占用时重建一次，兼容未发送 dirty 的旧版 mod。
+execute if data storage rhythm_axe:map_list import_owner unless data storage rhythm_axe:rating dirty run data modify storage rhythm_axe:rating dirty set value 1b
+execute if data storage rhythm_axe:rating dirty unless data storage rhythm_axe:map_list import_owner run function rhythm_axe:rating/rebuild
+execute as @a unless score @s rating_ready matches 1 run function rhythm_axe:rating/self
+
 # ========== display_animation 游戏刻循环 ==========
 # 每 tick 调用，驱动所有活跃动画
 execute as @e[scores={anim_status=1}] run function rhythm_axe:utilization/display_animation/step

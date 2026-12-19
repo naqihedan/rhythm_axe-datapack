@@ -64,7 +64,7 @@
 - **代码现状（重要）**：数据包的补偿代码**仍留在原位**（未删，只停用），清单：
   - `play/judgement/st_player`/`st_probe`/`st_mark` 里带「★ 2026-09-26 判定延迟补偿」注释的行；`st_lag_apply{,_lin,_nl}`、`st_lag_restore`；
   - `play/active_note/move_self` 的 `#lag_extra` 减法；`move_write_pair` 的位置环维护 + `vis_ring_next`；
-  - `load.mcfunction` 的 `net` / `lag_rtt_manual` / 16 个 `note_vis*` objective；`tick.mcfunction` 的 `enable @a lag_rtt_manual`；`utilization/clear_note_scores` 的 `note_vis*` 清理；`test/lag_report{,_one}`；只作为对照的调制函数 `lag_rtt_manual`。
+  - `load/objectives_play.mcfunction` 的 `net` / `lag_rtt_manual`、`load/objectives_note_motion.mcfunction` 的 16 个 `note_vis*` objective；`tick.mcfunction` 的 `enable @a lag_rtt_manual`；`utilization/clear_note_scores` 的 `note_vis*` 清理；`test/lag_report{,_one}`；只作为对照的调制函数 `lag_rtt_manual`。
   - 删除它们要做一遍判定回归测试（改动落在判定热路径）；不删**行为上无害**（补偿恒 0）。
 - ✅ **已做的性能门控（2026-09-29）**：`play/active_note/move_write_pair` 里维护位置环的两条调用原本是**无条件**执行的 ⇒ 已改为 `if score judge_lag_comp options matches 1` 门控。该函数 = **28 条命令 × 每刻 × 每个非线性音符盒/木板**，是本次改动里唯一「量级级」开销；门控后 judge_lag_comp=0 ⇒ 只花 2 次计分板判断，非线性音符每刻开销回到补偿前。
   - **剩余小头**（未处理，等彻底清理时一并去掉）：`move_self` 每线性音符每刻 +2 条（`#m_t -= #lag_extra` + `st_lag_moved` 判断）、`st_player` 每玩家每刻 +10 条 + 2 次实体查询、`tick` 每刻 `enable @a lag_rtt_manual`、`clear_note_scores` 的 16 条 `reset`（只在开局/结束时跑，无所谓）。
@@ -116,7 +116,7 @@
   - [ ] **修复桶排序 200000 崩溃（2026-08-09 暂缓：先跳过排序链，测试谱面手动排好序，做编辑器时再修）**
       真根因 = `sort_bucket_put` 的 drain 分支在 `fill` 递归返回后用【被内层 put 改写】的全局 `#sort_i` 判断
       → 每一层 put 都各跑一遍完整 drain（层数 ≈ put层数×range，29×513≈14877）→ `max_command_sequence_length` 200000 截断（设大则卡死）。
-        ⚠️ 2026-09-12 更新：上限已由 200000 提到 **1000000**（见 `load.mcfunction`）。但**别因此以为桶排序能一次跑完**——它本身是 O(层数×range)≈1.5 万次 drain 的失控放大，照样必须分刻/切片。
+        ⚠️ 2026-09-12 更新：上限已由 200000 提到 **1000000**（见 `load/gamerule.mcfunction`）。但**别因此以为桶排序能一次跑完**——它本身是 O(层数×range)≈1.5 万次 drain 的失控放大，照样必须分刻/切片。
       已临时加 `#sort_fill_done` 一次性标记（init 置 0、首个 put 置 1）保证 drain 只执行一次，**尚未验证**。
       恢复排序链后需：①验证 `#sort_fill_done` 修复有效；②修 fill/put 阶段 `sort_bucket[0]` 重复音符（storage 与全局 `#sort_i` 不同步导致音符重复处理）；
       ③考虑 grow/drain 每层多建/多合并几个桶以降低宏递归层数（当前 513×2 层逼近序列长度上限）。

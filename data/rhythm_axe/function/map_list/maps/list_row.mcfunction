@@ -34,4 +34,8 @@ data modify storage rhythm_axe:prop ind set value ""
 $execute if data storage rhythm_axe:map_list {sel:"$(mapid)"} run data modify storage rhythm_axe:prop ind set value "　　"
 $execute if data storage rhythm_axe:map_list {sel:"$(mapid)"} run data modify storage rhythm_axe:prop pv_color set value "gold"
 $execute if data storage rhythm_axe:map_list {sel:"$(mapid)"} if data storage rhythm_axe:map_list {prev:1b} run data modify storage rhythm_axe:prop pv_icon set value "⏸"
+data modify storage rhythm_axe:prop difficulty set value ""
+$execute store result score #d rating run data get storage rhythm_axe:maps.$(mapid) rating_constant 1
+execute if score #d rating matches 1..999 run function rhythm_axe:rating/constant
+execute if score #d rating matches 1..999 run function rhythm_axe:rating/label with storage rhythm_axe:rating_tmp fmt
 function rhythm_axe:map_list/maps/list_row_line with storage rhythm_axe:prop

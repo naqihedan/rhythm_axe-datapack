@@ -8,8 +8,8 @@
 #         11906 = 【💾导入成绩】（不依赖选中；调 mod 扫描旧存档并弹预览对话框，2026-11 新增）
 # 入口：map_list/maps/list_open 设 map_list.panel = 19（打开 / 翻页 / 重绘都会重设）。
 # 入口白名单守卫（两行：先提示再 return fail）
-execute unless score #menu_value menu matches 11701 unless score #menu_value menu matches 11702 unless score #menu_value menu matches 11703 unless score #menu_value menu matches 11704 unless score #menu_value menu matches 11705 unless score #menu_value menu matches 11801..11810 unless score #menu_value menu matches 11901..11906 unless score #menu_value menu matches 100000..100909 run function rhythm_axe:map_list/wrong_panel
-execute unless score #menu_value menu matches 11701 unless score #menu_value menu matches 11702 unless score #menu_value menu matches 11703 unless score #menu_value menu matches 11704 unless score #menu_value menu matches 11705 unless score #menu_value menu matches 11801..11810 unless score #menu_value menu matches 11901..11906 unless score #menu_value menu matches 100000..100909 run return fail
+execute unless score #menu_value menu matches 11701 unless score #menu_value menu matches 11702 unless score #menu_value menu matches 11703 unless score #menu_value menu matches 11704 unless score #menu_value menu matches 11705 unless score #menu_value menu matches 11801..11810 unless score #menu_value menu matches 11901..11909 unless score #menu_value menu matches 100000..100909 run function rhythm_axe:map_list/wrong_panel
+execute unless score #menu_value menu matches 11701 unless score #menu_value menu matches 11702 unless score #menu_value menu matches 11703 unless score #menu_value menu matches 11704 unless score #menu_value menu matches 11705 unless score #menu_value menu matches 11801..11810 unless score #menu_value menu matches 11901..11909 unless score #menu_value menu matches 100000..100909 run return fail
 
 # —— 排行榜的【编辑成绩】/【完成编辑】（切换全局 map_list.lb_edit，然后重绘排行榜）——
 execute if score #menu_value menu matches 11705 run function rhythm_axe:map_list/lb/toggle_edit
@@ -31,6 +31,9 @@ execute if score #menu_value menu matches 11905 run return run function rhythm_a
 # —— 11906【💾导入成绩】：调 mod 扫描旧存档并弹预览对话框（2026-11 新增）——
 #   `return`：mod 已自己给玩家弹对话框，本页不需要重绘（重绘会往聊天栏刷一屏总表，把对话框顶掉）
 execute if score #menu_value menu matches 11906 run return run function rhythm_axe:map_list/import/ask
+execute if score #menu_value menu matches 11907 run return run function rhythm_axe:rating/panel
+execute if score #menu_value menu matches 11909 run return run function rhythm_axe:rating/board
+execute if score #menu_value menu matches 11908 run return run function rhythm_axe:map_list/maps/list_open
 
 # —— 排行榜名次行 [x]：删除该名次的成绩（值 = 11800 + 名次 ⇒ 下标 = 值 - 11801）——
 # 实际是谁由渲染快照 rhythm_axe:lb.rows 决定（不重算排名）
