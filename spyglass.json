@@ -2,6 +2,12 @@
     "env": {
         
         "permissionLevel": 4,
+        "mcmetaSummaryOverrides": {
+            "commands": {
+                "path": "./commands.json",
+                "replace": false
+            }
+        },
         "plugins": [],
         "exclude": [
             ".venv/**",

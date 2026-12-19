@@ -6,14 +6,362 @@
       "children": {
         "rhythm_axe_mod:confirm_command": {
           "type": "literal",
+          "executable": true,
           "children": {
             "value": {
               "type": "argument",
               "executable": true,
               "parser": "brigadier:bool"
             }
+          }
+        }
+      }
+    },
+    "playmusic": {
+      "type": "literal",
+      "children": {
+        "sound": {
+          "type": "argument",
+          "executable": true,
+          "parser": "minecraft:resource_location",
+          "children": {
+            "start": {
+              "type": "argument",
+              "executable": true,
+              "parser": "brigadier:integer",
+              "properties": {
+                "min": 0
+              },
+              "children": {
+                "speed": {
+                  "type": "argument",
+                  "executable": true,
+                  "parser": "brigadier:float",
+                  "properties": {
+                    "min": 0.1,
+                    "max": 8.0
+                  },
+                  "children": {
+                    "target": {
+                      "type": "argument",
+                      "executable": true,
+                      "parser": "minecraft:entity",
+                      "properties": {
+                        "type": "players",
+                        "amount": "multiple"
+                      },
+                      "children": {
+                        "volume": {
+                          "type": "argument",
+                          "executable": true,
+                          "parser": "brigadier:float",
+                          "properties": {
+                            "min": 0.0,
+                            "max": 1.0
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "permissions": {
+        "type": "minecraft:require",
+        "permission": {
+          "type": "minecraft:command_level",
+          "level": "gamemasters"
+        }
+      }
+    },
+    "pausemusic": {
+      "type": "literal",
+      "children": {
+        "target": {
+          "type": "argument",
+          "executable": true,
+          "parser": "minecraft:entity",
+          "properties": {
+            "type": "players",
+            "amount": "multiple"
+          }
+        }
+      },
+      "permissions": {
+        "type": "minecraft:require",
+        "permission": {
+          "type": "minecraft:command_level",
+          "level": "gamemasters"
+        }
+      }
+    },
+    "resumemusic": {
+      "type": "literal",
+      "children": {
+        "target": {
+          "type": "argument",
+          "executable": true,
+          "parser": "minecraft:entity",
+          "properties": {
+            "type": "players",
+            "amount": "multiple"
+          }
+        }
+      },
+      "permissions": {
+        "type": "minecraft:require",
+        "permission": {
+          "type": "minecraft:command_level",
+          "level": "gamemasters"
+        }
+      }
+    },
+    "stopmusic": {
+      "type": "literal",
+      "children": {
+        "target": {
+          "type": "argument",
+          "executable": true,
+          "parser": "minecraft:entity",
+          "properties": {
+            "type": "players",
+            "amount": "multiple"
+          }
+        }
+      },
+      "permissions": {
+        "type": "minecraft:require",
+        "permission": {
+          "type": "minecraft:command_level",
+          "level": "gamemasters"
+        }
+      }
+    },
+    "preloadmusic": {
+      "type": "literal",
+      "children": {
+        "sound": {
+          "type": "argument",
+          "executable": true,
+          "parser": "minecraft:resource_location"
+        }
+      },
+      "permissions": {
+        "type": "minecraft:require",
+        "permission": {
+          "type": "minecraft:command_level",
+          "level": "gamemasters"
+        }
+      }
+    },
+    "rhythm_axe_mod": {
+      "type": "literal",
+      "executable": true,
+      "children": {
+        "import": {
+          "type": "literal",
+          "executable": true,
+          "children": {
+            "ui": {
+              "type": "literal",
+              "executable": true,
+              "children": {
+                "others": {
+                  "type": "literal",
+                  "executable": true
+                }
+              }
+            },
+            "path": {
+              "type": "argument",
+              "executable": true,
+              "parser": "brigadier:string",
+              "properties": {
+                "type": "greedy"
+              }
+            },
+            "scan": {
+              "type": "literal",
+              "executable": true,
+              "children": {
+                "others": {
+                  "type": "literal",
+                  "executable": true
+                }
+              }
+            },
+            "mode": {
+              "type": "literal",
+              "executable": true,
+              "children": {
+                "others": {
+                  "type": "literal",
+                  "executable": true,
+                  "children": {
+                    "selection": {
+                      "type": "argument",
+                      "executable": true,
+                      "parser": "brigadier:string",
+                      "properties": {
+                        "type": "greedy"
+                      }
+                    }
+                  }
+                },
+                "selection": {
+                  "type": "argument",
+                  "executable": true,
+                  "parser": "brigadier:string",
+                  "properties": {
+                    "type": "greedy"
+                  }
+                }
+              }
+            },
+            "apply": {
+              "type": "literal",
+              "executable": true,
+              "children": {
+                "merge": {
+                  "type": "literal",
+                  "executable": true,
+                  "children": {
+                    "others": {
+                      "type": "literal",
+                      "executable": true,
+                      "children": {
+                        "selection": {
+                          "type": "argument",
+                          "executable": true,
+                          "parser": "brigadier:string",
+                          "properties": {
+                            "type": "greedy"
+                          }
+                        }
+                      }
+                    },
+                    "selection": {
+                      "type": "argument",
+                      "executable": true,
+                      "parser": "brigadier:string",
+                      "properties": {
+                        "type": "greedy"
+                      }
+                    }
+                  }
+                },
+                "overwrite": {
+                  "type": "literal",
+                  "executable": true,
+                  "children": {
+                    "others": {
+                      "type": "literal",
+                      "executable": true,
+                      "children": {
+                        "selection": {
+                          "type": "argument",
+                          "executable": true,
+                          "parser": "brigadier:string",
+                          "properties": {
+                            "type": "greedy"
+                          }
+                        }
+                      }
+                    },
+                    "selection": {
+                      "type": "argument",
+                      "executable": true,
+                      "parser": "brigadier:string",
+                      "properties": {
+                        "type": "greedy"
+                      }
+                    }
+                  }
+                },
+                "selection": {
+                  "type": "argument",
+                  "executable": true,
+                  "parser": "brigadier:string",
+                  "properties": {
+                    "type": "greedy"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "tick": {
+      "type": "literal",
+      "children": {
+        "rate": {
+          "type": "literal",
+          "children": {
+            "rate": {
+              "type": "argument",
+              "executable": true,
+              "parser": "brigadier:string",
+              "properties": {
+                "type": "word"
+              },
+              "children": {
+                "sync": {
+                  "type": "argument",
+                  "executable": true,
+                  "parser": "brigadier:bool"
+                },
+                "tpb": {
+                  "type": "argument",
+                  "executable": true,
+                  "parser": "brigadier:integer",
+                  "properties": {
+                    "min": 1
+                  },
+                  "children": {
+                    "mult": {
+                      "type": "argument",
+                      "executable": true,
+                      "parser": "brigadier:float",
+                      "properties": {
+                        "min": 0.01,
+                        "max": 100.0
+                      },
+                      "children": {
+                        "sync": {
+                          "type": "argument",
+                          "executable": true,
+                          "parser": "brigadier:bool"
+                        }
+                      }
+                    },
+                    "sync": {
+                      "type": "argument",
+                      "executable": true,
+                      "parser": "brigadier:bool"
+                    }
+                  }
+                }
+              }
+            }
           },
-          "executable": true
+          "permissions": {
+            "type": "minecraft:require",
+            "permission": {
+              "type": "minecraft:command_level",
+              "level": "gamemasters"
+            }
+          }
+        }
+      },
+      "permissions": {
+        "type": "minecraft:require",
+        "permission": {
+          "type": "minecraft:command_level",
+          "level": "gamemasters"
         }
       }
     }
