@@ -155,6 +155,23 @@
   `ActionButton` = `label` + `tooltip` + `width` + `action`（`{"type":"run_command","command":"/function …"}`）。**不需要 `exit_action`**（那是 `multi_action` / `dialog_list` 才有的）。
   - 判断某类型支持哪些字段的可靠办法：从 loom 缓存的 `minecraft-common.jar` 里读类字段（见「排查手法」）——`DialogTypes` 里能查到 `notice/server_links/dialog_list/multi_action/confirmation` 这五种类型名。
 
+- **`data modify … merge` 只覆盖、不删除**（★ 2026-12-19 真实事故：「编辑器能对上节奏，正式游玩音乐整首晚一大截」）：
+  `merge` 只写源里**有**的键；源里没有的键在目标里**原样留着**。`play/start_of_game/start` 原来只清 `notes/timing_points/events`，
+  其余「指望 merge 覆盖」的根字段其实从来没被清过。
+  - 现场：先玩 `mobilys`（谱面 `music_offset=516`）→ 再玩 `goodworld`/`lament_rain`（**都没有**该字段）⇒ `rhythm_axe:runtime.music_offset`
+    一直是 **516** ⇒ 客户端按谱面偏移**预卷静音 516ms** 才出声（`[MusicPreroll] 音乐延后 516ms`），整首歌晚半秒。
+    编辑器读工作副本（无字段 = 0）所以只有游玩歪 —— 症状极具迷惑性：**编辑时节奏对得上，游玩时音乐晚一大截**。
+  - 修法：merge 之前把**整份谱面根字段逐个 `data remove`**（见 `start.mcfunction`，清单与 `editor/file/save` 的逐字段 remove 对齐）。
+    **以后新增谱面根字段，这三处要同步**：`save` 的 remove 清单、`start` 的 remove 清单、`编辑器.md` 的谱面字段表。
+  - 同族坑：`end_time` / `progress_color` / `health` / `title` / `music` 等残留到下一局 ⇒ 「上一张谱面的结束点 / 进度条颜色 / 血量 / 曲子带到本局」。
+  - 自查：`grep -n "merge from storage rhythm_axe:maps" data/` —— 凡是 merge 谱面根的地方都要问一句「源缺的键谁来清」。
+  - ★ **漏同步有自动校验**（2026-12-20 新增）：新增谱面根字段必须**三处同改**——
+    ① `play/start_of_game/start.mcfunction` 加一行清理
+    ② `editor/file/save.mcfunction` 加一行 `$data remove storage rhythm_axe:maps.$(mapid) <字段>`
+    ③ `节奏地图开发文档/谱面存储格式.md` 的「谱面根标签」结构表
+    跑 `python scripts/check_map_fields_sync.py --doc`（0 = 同步；漏项会逐条列出并给出修法）。
+    它上线时就抓到真实漏项：`save` 缺 `preview_start` / `preview_len` / `progress_color`（旧值会残留进新保存的谱面）。
+
 - **`/reload` 和「重进存档」跑的是同一个 `load.mcfunction`**（`#minecraft:load`）：想知道「重载会不会丢东西」看这个文件，**但它只做按顺序调度** —— 超过十行的段已拆到 `data/rhythm_axe/function/load/`（`load/const`、`load/gamerule`、`load/entity_cleanup` …）。它**只覆盖**三类东西（const 常量、objective 注册、菜单/编辑器临时态）＋**两类清理**（`kill @e[tag=note]`、`clear_note_scores` 把 `note_*` 全 `reset *`）；`maps.*`（谱面）、`maps.editor`（编辑器会话）、`runtime`、`options`、队伍、玩家 tag **都保留**。
   - ★ 2026-09-29 起，`load` 开头先算 `#keep_run`（`is_running == 1` 且有 `runtime.notes`）⇒ **正有一局在跑时跳过上面所有「清游玩状态」的动作**（连 `play/feedback/init` 的反馈表重建也跳），`/reload` 因此不再打断游玩；配套 `play/main_loop` 顶部加了「本刻已跑过 → `return fail`」的同刻去重（防止载入兜底补挂的第二条链把 `time` 每刻 +2）。
   - ⚠️ **没有局在跑时，反馈表仍会被 `play/feedback/init` 整表重建**：游戏内（面板 12/13）改的全局击打音效/视效**不持久**，`/reload` 会冲回默认——内容以 `play/feedback/init.mcfunction` 为准。

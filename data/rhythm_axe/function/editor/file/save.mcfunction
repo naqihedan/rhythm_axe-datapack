@@ -1,5 +1,10 @@
 #arg:mapid,cur
 # 保存：逐键清空 maps.<mapid> 根字段 → merge 工作副本（防字段残留）
+# ⚠️ 这里的 remove 清单要与 play/start_of_game/start.mcfunction 的清理清单**保持一致**
+#   （那就是一份「谱面根字段总表」）。新增谱面字段时三处同改：
+#   ① 本文件加一行 remove  ② start.mcfunction 加一行清理
+#   ③ 节奏地图开发文档/谱面存储格式.md 的「谱面根标签」结构表
+#   校验：python scripts/check_map_fields_sync.py --doc
 # ★ 2026-09-30 最高分已改为按玩家存于独立 storage（rhythm_axe:scores），不再随谱面存储；
 #   这里只把老存档可能残留的 mapid.highest_score 删掉（已无人读取）。
 # 保存不修改历史记录（保存后仍可撤销）；未保存判定 = history_cursor != saved_cursor
@@ -19,6 +24,8 @@ $data remove storage rhythm_axe:maps.$(mapid) charter
 $data remove storage rhythm_axe:maps.$(mapid) author
 $data remove storage rhythm_axe:maps.$(mapid) music
 $data remove storage rhythm_axe:maps.$(mapid) preview
+$data remove storage rhythm_axe:maps.$(mapid) preview_start
+$data remove storage rhythm_axe:maps.$(mapid) preview_len
 $data remove storage rhythm_axe:maps.$(mapid) teleport
 $data remove storage rhythm_axe:maps.$(mapid) spawn_pos
 $data remove storage rhythm_axe:maps.$(mapid) spawn_x
@@ -30,6 +37,7 @@ $data remove storage rhythm_axe:maps.$(mapid) player_count
 $data remove storage rhythm_axe:maps.$(mapid) health
 $data remove storage rhythm_axe:maps.$(mapid) rating_constant
 $data remove storage rhythm_axe:maps.$(mapid) end_time
+$data remove storage rhythm_axe:maps.$(mapid) progress_color
 $data remove storage rhythm_axe:maps.$(mapid) music_offset
 $data remove storage rhythm_axe:maps.$(mapid) highest_score
 $data remove storage rhythm_axe:maps.$(mapid) notes

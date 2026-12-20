@@ -84,7 +84,7 @@ execute if score @s anim_c_rot matches 1 if score #rot_mode display_calc matches
 #   哪个组为 1 才把该组写进 storage；未写的组不出现在 merge 源里 ⇒ data merge 不碰它 ⇒ 实体原值保持不变。
 #   这修掉了旧版「旋转无变化时被强制写成单位四元数 [0,0,0,1]、抹掉固定朝向」的 bug，同时省掉无变化组的写入。
 # ⚠️ display_animation:transform 是跨实体共享的 storage：必须先无条件 remove 三个键，
-#   否则上一个实体写过的值会残留、被本实体的 merge 带进去（串味）。
+#   否则上一个实体写过的值会残留、被本实体的 merge 一并写进去。
 data remove storage display_animation:transform translation
 data remove storage display_animation:transform left_rotation
 data remove storage display_animation:transform scale

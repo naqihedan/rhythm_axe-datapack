@@ -3,17 +3,57 @@
 #arg: mapid
 
 # 复制谱面到运行存储（运行期只读）
-# 先清空 runtime 的谱面数据键（merge 不会删除源没有的旧键，避免残留）
+# 先清空 runtime 的**全部谱面根字段**（merge 不会删除源没有的旧键 ⇒ 必须逐个清）
 # 用 if data 保护，键不存在时不报错
+# ★ 2026-12-19 修复「游玩时音乐比谱面晚一大截」（用户报：编辑器对得上、正式游玩整首延后约 0.5 秒）：
+#   旧写法只清 notes/timing_points/events，其余字段指望 merge 覆盖 —— 但 merge 只覆盖**源里有的键**，
+#   源里没有的键会原样留着。实测现场：先玩 mobilys（谱面 music_offset=516）再玩 goodworld/lament_rain
+#   （两张谱面都没有该字段）⇒ rhythm_axe:runtime.music_offset 一直是 516 ⇒ 客户端按谱面偏移
+#   **预卷静音 516ms** 才出声（日志 `[MusicPreroll] 音乐延后 516ms`），音乐整体晚半秒；
+#   编辑器走的是工作副本（没有该字段 = 0）所以只有游玩歪，症状正是「编辑对得上、游玩晚一大截」。
+#   同族的坑：end_time / progress_color / rating_constant / health / music / title 等一旦残留，
+#   会出现「上一张谱面的结束点 / 进度条颜色 / 血量 / 曲子被带到本局」，同样难查。
+#   ⇒ 清理清单与 editor/file/save 的逐字段 remove **保持一致**，两边就是一份谱面根字段总表。
+#   ⚠️ 新增谱面根字段时必须三处同改（漏一处就会出问题）：
+#     ① 本文件这里加一行清理  ② editor/file/save.mcfunction 加一行 remove
+#     ③ 节奏地图开发文档/谱面存储格式.md 的「谱面根标签」结构表
+#   漏改的后果：上一张谱面的该字段值会残留到下一张谱面。例如先玩 A 谱面（X=100），
+#   再玩没有 X 字段的 B 谱面时，runtime.X 仍是 100 —— B 也就错误地继承了 A 的设置。
+#   校验：python scripts/check_map_fields_sync.py --doc（0=同步；漏项会逐条列出）
+execute if data storage rhythm_axe:runtime id run data remove storage rhythm_axe:runtime id
+execute if data storage rhythm_axe:runtime title run data remove storage rhythm_axe:runtime title
+execute if data storage rhythm_axe:runtime artist run data remove storage rhythm_axe:runtime artist
+execute if data storage rhythm_axe:runtime charter run data remove storage rhythm_axe:runtime charter
+execute if data storage rhythm_axe:runtime author run data remove storage rhythm_axe:runtime author
+execute if data storage rhythm_axe:runtime music run data remove storage rhythm_axe:runtime music
+execute if data storage rhythm_axe:runtime preview run data remove storage rhythm_axe:runtime preview
+execute if data storage rhythm_axe:runtime preview_start run data remove storage rhythm_axe:runtime preview_start
+execute if data storage rhythm_axe:runtime preview_len run data remove storage rhythm_axe:runtime preview_len
+execute if data storage rhythm_axe:runtime teleport run data remove storage rhythm_axe:runtime teleport
+execute if data storage rhythm_axe:runtime spawn_pos run data remove storage rhythm_axe:runtime spawn_pos
+execute if data storage rhythm_axe:runtime spawn_x run data remove storage rhythm_axe:runtime spawn_x
+execute if data storage rhythm_axe:runtime spawn_y run data remove storage rhythm_axe:runtime spawn_y
+execute if data storage rhythm_axe:runtime spawn_z run data remove storage rhythm_axe:runtime spawn_z
+execute if data storage rhythm_axe:runtime spawn_yaw run data remove storage rhythm_axe:runtime spawn_yaw
+execute if data storage rhythm_axe:runtime spawn_pitch run data remove storage rhythm_axe:runtime spawn_pitch
+execute if data storage rhythm_axe:runtime player_count run data remove storage rhythm_axe:runtime player_count
+execute if data storage rhythm_axe:runtime health run data remove storage rhythm_axe:runtime health
+execute if data storage rhythm_axe:runtime rating_constant run data remove storage rhythm_axe:runtime rating_constant
+execute if data storage rhythm_axe:runtime end_time run data remove storage rhythm_axe:runtime end_time
+execute if data storage rhythm_axe:runtime progress_color run data remove storage rhythm_axe:runtime progress_color
+execute if data storage rhythm_axe:runtime music_offset run data remove storage rhythm_axe:runtime music_offset
+execute if data storage rhythm_axe:runtime highest_score run data remove storage rhythm_axe:runtime highest_score
+execute if data storage rhythm_axe:runtime editor_playhead run data remove storage rhythm_axe:runtime editor_playhead
 execute if data storage rhythm_axe:runtime notes run data remove storage rhythm_axe:runtime notes
 execute if data storage rhythm_axe:runtime timing_points run data remove storage rhythm_axe:runtime timing_points
 execute if data storage rhythm_axe:runtime events run data remove storage rhythm_axe:runtime events
 # 非谱面键的运行残留（merge 不会碰它们，必须显式清）：
 #   cur_cmd —— 上一局最后一条事件命令（共享宏通道，残留会被 event/execute 宏执行，2026-09-13 修复）
 #   hit_events —— 上一局的音符击打事件（按 note_id 存，兜底清防残留）
+#   finished —— 上一局「是否跑完」标记（check_finished 每局重写，但提前中断时不写 ⇒ 别让它串到下一局）
 execute if data storage rhythm_axe:runtime cur_cmd run data remove storage rhythm_axe:runtime cur_cmd
 execute if data storage rhythm_axe:runtime hit_events run data remove storage rhythm_axe:runtime hit_events
-# 其它根字段（id/title/.../teleport/spawn_pos 等）由 merge 覆盖，无需逐个清
+execute if data storage rhythm_axe:runtime finished run data remove storage rhythm_axe:runtime finished
 $data modify storage rhythm_axe:runtime {} merge from storage rhythm_axe:maps.$(mapid)
 $data modify storage rhythm_axe:runtime mapid set value "$(mapid)"
 # 旧谱面无 artist（曲师）字段 → 补兜底（结算标题行的 nbt 组件必须取得到路径）

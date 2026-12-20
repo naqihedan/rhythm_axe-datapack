@@ -3,7 +3,7 @@
 # 窗口（以寿命为坐标，x = #ed_scale）：
 #   bad [2x+1, 3x] / goodE [x+1, 2x] / perfectE [1, x] / PERFECT 0 / perfectL [-x, -1] / goodL [-2x, -x-1] / miss < -2x
 # ★ 与游玩 play/judgement/level_from_life 是同一套边界：改一处必须同步另一处
-# ★ 全部用 editor 计分板的 #ed_* 假玩家，不碰 play_state（不与游玩系统串味）
+# ★ 全部用 editor 计分板的 #ed_* 假玩家，不碰 play_state（不与游玩系统的值互相干扰）
 scoreboard players set #ed_level editor 6
 scoreboard players operation #ed_t3 editor = #ed_scale editor
 scoreboard players operation #ed_t3 editor *= 3 const
