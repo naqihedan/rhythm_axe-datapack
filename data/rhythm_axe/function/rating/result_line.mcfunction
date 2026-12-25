@@ -1,0 +1,3 @@
+# 结算玩家行分发：rating 已算（有 total）→ 正常行；否则（auto / 未完成 / 未定级 / 人数不符）→ 灰色「—」。
+execute if data storage rhythm_axe:rating_tmp result_rows[0].total run function rhythm_axe:rating/result_line_rated with storage rhythm_axe:rating_tmp result_rows[0]
+execute unless data storage rhythm_axe:rating_tmp result_rows[0].total run function rhythm_axe:rating/result_line_dash with storage rhythm_axe:rating_tmp result_rows[0]

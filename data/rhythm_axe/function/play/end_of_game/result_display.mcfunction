@@ -47,7 +47,24 @@ execute if score percentage_health score_calculate matches 0 run tellraw @a \
 
 function rhythm_axe:play/end_of_game/result_title with storage rhythm_axe:runtime
 
-tellraw @a [\
+# ★ 2026-12-21 玩家成绩行（名称 - 总 Rating - 增减量）：替代原「定数/本次 Rating」「历史最佳」「总 Rating」三行。
+#   一人一行，行数 = 本局参与者数；rating 未计算（auto / 未完成 / 未定级 / 人数不符）的行显示灰色「—」。
+function rhythm_axe:rating/result_rows
+
+# 本次成绩是否刷新历史最高 = 本局任一参与者写了新纪录（write_enter 置位 #any_new）。
+# 人数不符 / 中途结束 / auto 时 write=0b ⇒ #hs_should 恒为 0 ⇒ 不会置位。
+scoreboard players set #new_record play_state 0
+execute if score #any_new play_state matches 1 run scoreboard players set #new_record play_state 1
+
+# 刷新纪录 → 本局成绩紫色 + 下划线；否则普通白色
+execute if score #new_record play_state matches 1 run tellraw @a [\
+            {"text":"     你的成绩:","color":"yellow"},\
+            {"score":{"name":"score","objective":"play_state"},bold: true,"color":"light_purple","underlined":true},\
+            {"text":"      "},\
+            {"text":"最高记录:","color":"yellow"},\
+            {"score":{"name":"highest_score","objective":"play_state"},bold: true,"color":"white"},\
+           ]
+execute if score #new_record play_state matches 0 run tellraw @a [\
             {"text":"     你的成绩:","color":"yellow"},\
             {"score":{"name":"score","objective":"play_state"},bold: true,"color":"white"},\
             {"text":"      "},\

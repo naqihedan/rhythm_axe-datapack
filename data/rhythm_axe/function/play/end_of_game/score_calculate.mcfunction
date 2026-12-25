@@ -67,13 +67,30 @@ scoreboard players operation score play_state = score score_calculate
 #   auto 不记榜（与旧行为一致）：write=0b ⇒ 只读取历史最高用于显示。
 # ★ 2026-10-01 只有**跑完全部谱面**才记成绩：end_of_game 判定的 runtime.finished 为 0 ⇒ write=0b。
 #   血量百分比（percentage_health）同期写入成绩条目，供排行榜给分数上色 —— 所以血量换算已上移到本段之前。
+# ★ 2026-12-21 人数校验：参与人数必须**正好等于**谱面要求人数（player_count，缺省 1），
+#   否则本局成绩无效 —— 不写最高分、不进排行、不计总 Rating（write=0b），结算玩家行显示「—」。
+#   计数口径 = 本局名单 runtime.hs_players（end_of_game 采集，含「名单为空退化为全体在线」的兜底）。
+scoreboard players set #pl_have play_state 0
+scoreboard players set #pl_need play_state 1
+execute store result score #pl_have play_state run data get storage rhythm_axe:runtime hs_players
+execute if data storage rhythm_axe:runtime player_count store result score #pl_need play_state run data get storage rhythm_axe:runtime player_count
+execute if score #pl_need play_state matches ..0 run scoreboard players set #pl_need play_state 1
+# write = 跑完全部谱面 + 非 auto + 人数正好相符
+scoreboard players set #write play_state 1
+execute unless data storage rhythm_axe:runtime {finished:1b} run scoreboard players set #write play_state 0
+execute if score auto play_state matches 1 run scoreboard players set #write play_state 0
+execute unless score #pl_have play_state = #pl_need play_state run scoreboard players set #write play_state 0
+# 人数不符时单独提示（另有「没跑完」的提示）
+execute if score #pl_have play_state > #pl_need play_state run tellraw @a [{"text":"[排行榜] ","color":"gold"},{"text":"本局 ","color":"yellow"},{"score":{"name":"#pl_have","objective":"play_state"},"color":"white"},{"text":" 人，多于谱面要求 ","color":"yellow"},{"score":{"name":"#pl_need","objective":"play_state"},"color":"white"},{"text":" 人：成绩与 Rating 不计入","color":"yellow"}]
+execute if score #pl_have play_state < #pl_need play_state run tellraw @a [{"text":"[排行榜] ","color":"gold"},{"text":"本局 ","color":"yellow"},{"score":{"name":"#pl_have","objective":"play_state"},"color":"white"},{"text":" 人，少于谱面要求 ","color":"yellow"},{"score":{"name":"#pl_need","objective":"play_state"},"color":"white"},{"text":" 人：成绩与 Rating 不计入","color":"yellow"}]
+
 data modify storage rhythm_axe:prop mapid set from storage rhythm_axe:runtime mapid
 execute store result storage rhythm_axe:prop score int 1 run scoreboard players get score score_calculate
 execute store result storage rhythm_axe:prop health int 1 run scoreboard players get percentage_health score_calculate
-data modify storage rhythm_axe:prop write set value 1b
-execute if score auto play_state matches 1 run data modify storage rhythm_axe:prop write set value 0b
-execute unless data storage rhythm_axe:runtime {finished:1b} run data modify storage rhythm_axe:prop write set value 0b
+execute store result storage rhythm_axe:prop write byte 1 run scoreboard players get #write play_state
+# 结算玩家行队列（按参与者顺序追加，见 rating/result_row；result_display 逐行弹出）
 data modify storage rhythm_axe:rating_tmp results set value {}
+data modify storage rhythm_axe:rating_tmp result_rows set value []
 function rhythm_axe:play/highscore/write_all with storage rhythm_axe:prop
 execute unless data storage rhythm_axe:runtime {finished:1b} run tellraw @a [{"text":"[排行榜] ","color":"gold"},{"text":"谱面没跑完（中途结束），本局成绩不予记录","color":"yellow"}]
 data remove storage rhythm_axe:prop mapid

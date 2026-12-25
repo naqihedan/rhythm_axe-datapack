@@ -28,6 +28,9 @@ $execute if score #hs_should play_state matches 1 unless data storage rhythm_axe
 $execute if score #hs_should play_state matches 1 run data modify storage rhythm_axe:scores $(key).$(mapid) set value {name:"$(name)", score:0, health:0}
 $execute if score #hs_should play_state matches 1 run execute store result storage rhythm_axe:scores $(key).$(mapid).score int 1 run scoreboard players get #hs_new play_state
 $execute if score #hs_should play_state matches 1 run execute store result storage rhythm_axe:scores $(key).$(mapid).health int 1 run scoreboard players get #hs_health play_state
-# 6) 结算界面「你的最高记录」= max(旧分, 本局分〔写回时才有本局分〕)
+# 6) 结算界面「最高记录」= **过去的最高分**（★ 2026-12-21 用户要求：本局刷新后也不再顶掉这一行）
+#    本局是否算新纪录由 result_display 用 #any_new 判定（任一参与者写回成功即置位，配合 write 门闩）。
 scoreboard players operation highest_score play_state > #hs_old play_state
-execute if score #hs_should play_state matches 1 run scoreboard players operation highest_score play_state > #hs_new play_state
+# 本局是否有参与者**刷新**了最高分（结算界面「本次成绩」紫色 + 下划线的高亮条件）
+#   必须用 #hs_new > #hs_old：首次记录且得 0 分不算刷新；并受 write 门闩（人数不符 / 没跑完 / auto 不算）
+execute if data storage rhythm_axe:prop {write:1b} if score #hs_new play_state > #hs_old play_state run scoreboard players set #any_new play_state 1

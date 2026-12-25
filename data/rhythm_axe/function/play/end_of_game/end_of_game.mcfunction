@@ -57,8 +57,13 @@ tick rate 20
 # ★ score_calculate 是宏函数（#arg: mapid），用 with storage 传参（读写谱面 storage 最高分）
 function rhythm_axe:play/end_of_game/score_calculate with storage rhythm_axe:runtime
 function rhythm_axe:play/end_of_game/result_display
-execute as @a run function rhythm_axe:rating/show
+# ★ 2026-12-21：原「定数/本次 Rating」「历史最佳」「总 Rating」三行已移除（rating/report），
+#   改为结算上方一人一行的玩家成绩行（rating/result_rows，见 result_display）。
+# 结算后刷新各人的 Rating 显示（侧边栏 + numberformat）。只读缓存，不重算；
+# 名单外玩家的缓存由 tick 的 rating/self 按需补建。
+execute as @a run function rhythm_axe:rating/refresh
 data remove storage rhythm_axe:rating_tmp results
+data remove storage rhythm_axe:rating_tmp result_rows
 # 清空 note_* 计分板残留计分项（remove+add 重建；已死亡音符的项 @e 选不中，只能重建清空）
 # ★ 必须放在结算之后：remove 的同一刻后续不能再引用这些计分板（见 clear_note_scores 头部注释）
 function rhythm_axe:utilization/clear_note_scores

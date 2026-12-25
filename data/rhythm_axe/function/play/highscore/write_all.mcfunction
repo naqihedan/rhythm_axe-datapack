@@ -3,6 +3,7 @@
 #   prop.write = 0b → auto 模式 或 中途结束（没跑完）：只读不写，仅把历史最高显示出来
 # 名单 runtime.hs_players 由 end_of_game 在 team leave 之前采集（play/highscore/collect_）。
 scoreboard players set highest_score play_state 0
+scoreboard players set #any_new play_state 0
 scoreboard players set #hs_n play_state 0
 execute store result score #hs_n play_state run data get storage rhythm_axe:runtime hs_players
 scoreboard players set #hs_i play_state 0
