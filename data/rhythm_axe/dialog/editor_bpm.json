@@ -1,28 +1,55 @@
 {
   "type": "minecraft:multi_action",
   "title": {
-    "text": "编辑 BPM"
+    "text": "精确输入节拍与时长"
   },
   "body": [
     {
       "type": "minecraft:plain_message",
       "contents": {
-        "text": "输入 BPM 小数（如 175.000），原封不动存储为 Float"
+        "text": "留空保留原值。填写当前点在音频中的绝对毫秒，输入 clear 改回游戏刻定位。补偿用于上一点到此处，-2 自动、-1 均摊、0 单刻、正整数指定末尾刻数。"
       }
     }
   ],
   "inputs": [
     {
       "type": "minecraft:text",
-      "key": "bpm_value",
-      "width": 150,
+      "key": "value",
+      "width": 210,
       "label": {
         "text": "BPM"
       },
-      "max_length": 16
+      "max_length": 22
+    },
+    {
+      "type": "minecraft:text",
+      "key": "anchor",
+      "width": 210,
+      "label": {
+        "text": "当前点绝对音频时间 (ms)"
+      },
+      "max_length": 22
+    },
+    {
+      "type": "minecraft:text",
+      "key": "tail",
+      "width": 210,
+      "label": {
+        "text": "补偿刻数"
+      },
+      "max_length": 22
+    },
+    {
+      "type": "minecraft:text",
+      "key": "skip",
+      "width": 210,
+      "label": {
+        "text": "跳过小节线 0/1"
+      },
+      "max_length": 22
     }
   ],
-    "exit_action": {
+  "exit_action": {
     "label": {
       "text": "取消"
     },
@@ -31,7 +58,6 @@
       "command": "/function rhythm_axe:editor/menu/dialog/dialog_cancel"
     }
   },
-
   "can_close_with_escape": true,
   "pause": false,
   "actions": [
@@ -41,7 +67,7 @@
       },
       "action": {
         "type": "dynamic/run_command",
-        "template": "function rhythm_axe:editor/menu/dialog/dialog_submit_bpm {\"value\":\"$(bpm_value)\"}"
+        "template": "function rhythm_axe:editor/menu/dialog/dialog_submit_bpm {\"value\": \"$(value)\", \"anchor\": \"$(anchor)\", \"tail\": \"$(tail)\", \"skip\": \"$(skip)\"}"
       }
     }
   ]

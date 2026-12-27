@@ -1,6 +1,10 @@
 {
   "type": "root",
   "children": {
+    "osu_import": {
+      "type": "literal",
+      "executable": true
+    },
     "gamerule": {
       "type": "literal",
       "children": {
@@ -161,6 +165,34 @@
       "type": "literal",
       "executable": true,
       "children": {
+        "timing": {
+          "type": "literal",
+          "children": {
+            "prepare": {
+              "type": "literal",
+              "executable": true
+            },
+            "migrate": {
+              "type": "literal",
+              "executable": true
+            },
+            "shift": {
+              "type": "literal",
+              "executable": true
+            },
+            "abs": {
+              "type": "literal",
+              "executable": true
+            }
+          },
+          "permissions": {
+            "type": "minecraft:require",
+            "permission": {
+              "type": "minecraft:command_level",
+              "level": "gamemasters"
+            }
+          }
+        },
         "import": {
           "type": "literal",
           "executable": true,
@@ -292,6 +324,10 @@
               }
             }
           }
+        },
+        "admin": {
+          "type": "literal",
+          "executable": true
         }
       }
     },

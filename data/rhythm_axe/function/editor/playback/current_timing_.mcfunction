@@ -12,6 +12,8 @@ $execute unless data storage rhythm_axe:maps.editor history[$(cursor)].timing_po
 $execute store result score #timing_time editor run data get storage rhythm_axe:maps.editor history[$(cursor)].timing_points[$(index)].time
 execute store result score #temp_playhead editor run data get storage rhythm_axe:prop playhead
 execute if score #timing_time editor > #temp_playhead editor run return 0
+scoreboard players set #skip_bar editor 0
+$execute store result score #skip_bar editor run data get storage rhythm_axe:maps.editor history[$(cursor)].timing_points[$(index)].skip_bar
 $data modify storage rhythm_axe:prop bpm set from storage rhythm_axe:maps.editor history[$(cursor)].timing_points[$(index)].bpm
 $data modify storage rhythm_axe:prop tpb set from storage rhythm_axe:maps.editor history[$(cursor)].timing_points[$(index)].tpb
 $data modify storage rhythm_axe:prop bpb set from storage rhythm_axe:maps.editor history[$(cursor)].timing_points[$(index)].bpb

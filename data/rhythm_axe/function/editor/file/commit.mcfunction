@@ -3,6 +3,13 @@
 #   commit 先把它 append 为新快照（=操作后状态），再把 history[-2]（append 前原快照）恢复为
 #   begin 备份的 pre_snapshot → 撤销回退到的快照干净、真正生效
 # op_label（字符串操作名）→ history_labels 并行数组 + last_label 兜底键
+# 只在有锚点的时间轴操作后复核，和原同步缩放共用一次撤销快照。
+scoreboard players set #anchor_ok editor 1
+execute if data storage rhythm_axe:maps.editor timing_dirty if data storage rhythm_axe:maps.editor history[-1].timing_points[].music_time run function rhythm_axe:editor/timing/extra_shift
+data remove storage rhythm_axe:maps.editor timing_dirty
+execute unless score #anchor_ok editor matches 1 run data modify storage rhythm_axe:maps.editor history[-1] set from storage rhythm_axe:undo pre_snapshot
+execute unless score #anchor_ok editor matches 1 run data remove storage rhythm_axe:undo pre_snapshot
+execute unless score #anchor_ok editor matches 1 run return fail
 data modify storage rhythm_axe:maps.editor history append from storage rhythm_axe:maps.editor history[-1]
 data modify storage rhythm_axe:maps.editor history[-2] set from storage rhythm_axe:undo pre_snapshot
 data remove storage rhythm_axe:undo pre_snapshot

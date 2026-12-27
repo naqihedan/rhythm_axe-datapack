@@ -27,3 +27,6 @@ data remove storage rhythm_axe:maps.editor editing.panel_from
 #   操作会直接改写 history[-1]（= history[history_cursor]，末尾快照），commit 时先把它 append
 #   为新快照，再从本备份恢复被污染的原快照 → 撤销回退到的快照保持干净、真正生效
 data modify storage rhythm_axe:undo pre_snapshot set from storage rhythm_axe:maps.editor history[-1]
+
+data remove storage rhythm_axe:maps.editor timing_dirty
+scoreboard players set #anchor_ok editor 1

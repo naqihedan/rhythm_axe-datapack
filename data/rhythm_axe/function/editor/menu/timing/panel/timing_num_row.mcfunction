@@ -1,0 +1,19 @@
+#arg: label,hover,pre,post
+# 时间点面板数值行：label + pre + 三位小数（#v = 值×1000，负数独立处理）+ post
+# 仿 show_val3，但值本身带悬停说明，且可在数值两侧嵌入按钮组件（pre/post 为 JSON 组件串）
+scoreboard players set #vneg editor 0
+execute if score #v editor matches ..-1 run scoreboard players set #vneg editor 1
+scoreboard players operation #vi editor = #v editor
+execute if score #vi editor matches ..-1 run scoreboard players operation #vi editor *= -1 const
+scoreboard players operation #vf editor = #vi editor
+scoreboard players operation #vi editor /= 1000 const
+scoreboard players operation #vf editor %= 1000 const
+scoreboard players set #nz editor 0
+execute if score #vneg editor matches 1 if score #vi editor matches 0 run scoreboard players set #nz editor 1
+execute if score #vneg editor matches 1 run scoreboard players operation #vi editor *= -1 const
+$execute if score #nz editor matches 1 if score #vf editor matches 0..9 run tellraw @s [{"text":"$(label)","color":"gray","hover_event":{"action":"show_text","value":"$(hover)"}},$(pre),{"text":"-","color":"white"},{"score":{"name":"#vi","objective":"editor"},"color":"gold","hover_event":{"action":"show_text","value":"$(hover)"}},{"text":".00","color":"gold"},{"score":{"name":"#vf","objective":"editor"},"color":"gold","hover_event":{"action":"show_text","value":"$(hover)"}},{"text":" ","color":"white"},$(post)]
+$execute if score #nz editor matches 1 if score #vf editor matches 10..99 run tellraw @s [{"text":"$(label)","color":"gray","hover_event":{"action":"show_text","value":"$(hover)"}},$(pre),{"text":"-","color":"white"},{"score":{"name":"#vi","objective":"editor"},"color":"gold","hover_event":{"action":"show_text","value":"$(hover)"}},{"text":".0","color":"gold"},{"score":{"name":"#vf","objective":"editor"},"color":"gold","hover_event":{"action":"show_text","value":"$(hover)"}},{"text":" ","color":"white"},$(post)]
+$execute if score #nz editor matches 1 if score #vf editor matches 100..999 run tellraw @s [{"text":"$(label)","color":"gray","hover_event":{"action":"show_text","value":"$(hover)"}},$(pre),{"text":"-","color":"white"},{"score":{"name":"#vi","objective":"editor"},"color":"gold","hover_event":{"action":"show_text","value":"$(hover)"}},{"text":".","color":"gold"},{"score":{"name":"#vf","objective":"editor"},"color":"gold","hover_event":{"action":"show_text","value":"$(hover)"}},{"text":" ","color":"white"},$(post)]
+$execute if score #nz editor matches 0 if score #vf editor matches 0..9 run tellraw @s [{"text":"$(label)","color":"gray","hover_event":{"action":"show_text","value":"$(hover)"}},$(pre),{"score":{"name":"#vi","objective":"editor"},"color":"gold","hover_event":{"action":"show_text","value":"$(hover)"}},{"text":".00","color":"gold"},{"score":{"name":"#vf","objective":"editor"},"color":"gold","hover_event":{"action":"show_text","value":"$(hover)"}},{"text":" ","color":"white"},$(post)]
+$execute if score #nz editor matches 0 if score #vf editor matches 10..99 run tellraw @s [{"text":"$(label)","color":"gray","hover_event":{"action":"show_text","value":"$(hover)"}},$(pre),{"score":{"name":"#vi","objective":"editor"},"color":"gold","hover_event":{"action":"show_text","value":"$(hover)"}},{"text":".0","color":"gold"},{"score":{"name":"#vf","objective":"editor"},"color":"gold","hover_event":{"action":"show_text","value":"$(hover)"}},{"text":" ","color":"white"},$(post)]
+$execute if score #nz editor matches 0 if score #vf editor matches 100..999 run tellraw @s [{"text":"$(label)","color":"gray","hover_event":{"action":"show_text","value":"$(hover)"}},$(pre),{"score":{"name":"#vi","objective":"editor"},"color":"gold","hover_event":{"action":"show_text","value":"$(hover)"}},{"text":".","color":"gold"},{"score":{"name":"#vf","objective":"editor"},"color":"gold","hover_event":{"action":"show_text","value":"$(hover)"}},{"text":" ","color":"white"},$(post)]

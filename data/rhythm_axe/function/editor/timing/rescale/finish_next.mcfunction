@@ -19,5 +19,5 @@ scoreboard players reset #rs_off editor
 scoreboard players reset #rs_rounds editor
 scoreboard players reset #rs_own editor
 scoreboard players reset #rs_any editor
-execute if score #rs_count editor matches 1.. as @a[tag=editor_active] run tellraw @s [{"text":"[编辑器] ","color":"gold"},{"text":"已按 tpb 变化同步缩放：音符 ","color":"green"},{"score":{"name":"#rs_count","objective":"editor"},"color":"aqua"},{"text":" 个、事件点 ","color":"green"},{"score":{"name":"#rs_ev","objective":"editor"},"color":"aqua"},{"text":" 个","color":"green"}]
+execute if score #anchor_ok editor matches 1 if score #rs_count editor matches 1.. as @a[tag=editor_active] run tellraw @s [{"text":"[编辑器] ","color":"gold"},{"text":"已按 tpb 变化同步缩放：音符 ","color":"green"},{"score":{"name":"#rs_count","objective":"editor"},"color":"aqua"},{"text":" 个、事件点 ","color":"green"},{"score":{"name":"#rs_ev","objective":"editor"},"color":"aqua"},{"text":" 个","color":"green"}]
 execute if score #rs_count editor matches 1.. run schedule function rhythm_axe:editor/timing/rescale/refresh_next 1t

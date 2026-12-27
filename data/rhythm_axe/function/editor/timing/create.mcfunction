@@ -39,8 +39,10 @@ execute if data storage rhythm_axe:prop {insert_mode:"insert"} run function rhyt
 #   （context 由调用方在 create 之前用 rescale/new_ctx 准备好；没有 prop.rescale 时本函数静默返回）
 #   ★ 必须放在 file/commit **之前**：让「新增时间点」和「缩放」共用同一个历史快照。
 #   ★ 若 rescale 接管（#rs_own=1）⇒ 遍历跨 tick，commit 必须等遍历跑完，此处跳过（由 finish_next 做）。
+data modify storage rhythm_axe:maps.editor timing_dirty set value 1b
 function rhythm_axe:editor/timing/rescale/run
 execute unless score #rs_own editor matches 1 run function rhythm_axe:editor/file/commit
+execute unless score #anchor_ok editor matches 1 run return fail
 # ★ 创建时间点【不刷新音符】（2026-10-02）：时间点不碰 notes[]，世界里的音符实体无需重建（原先调 editor/refresh 纯属浪费）。
 #   但时间点会影响播放头所在段的 judgement_scale → #ed_scale，故只同步这一项（不重建实体）。
 function rhythm_axe:editor/judge/scale_sync

@@ -10,3 +10,4 @@ scoreboard players operation #temp_cursor editor *= #index editor
 execute store result score #temp_playhead editor run data get storage rhythm_axe:maps.editor editing.ref
 execute if score #temp_playhead editor matches ..0 run data modify storage rhythm_axe:maps.editor editing.is_red set value 1b
 execute if score #temp_playhead editor matches 1.. run function rhythm_axe:editor/menu/timing/panel/timing_panel_color_prev
+execute if data storage rhythm_axe:maps.editor editing.temp.music_time run data modify storage rhythm_axe:maps.editor editing.is_red set value 1b

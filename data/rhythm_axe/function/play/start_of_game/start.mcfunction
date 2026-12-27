@@ -42,6 +42,8 @@ execute if data storage rhythm_axe:runtime rating_constant run data remove stora
 execute if data storage rhythm_axe:runtime end_time run data remove storage rhythm_axe:runtime end_time
 execute if data storage rhythm_axe:runtime progress_color run data remove storage rhythm_axe:runtime progress_color
 execute if data storage rhythm_axe:runtime music_offset run data remove storage rhythm_axe:runtime music_offset
+execute if data storage rhythm_axe:runtime osu_creator run data remove storage rhythm_axe:runtime osu_creator
+execute if data storage rhythm_axe:runtime osu_version run data remove storage rhythm_axe:runtime osu_version
 execute if data storage rhythm_axe:runtime highest_score run data remove storage rhythm_axe:runtime highest_score
 execute if data storage rhythm_axe:runtime editor_playhead run data remove storage rhythm_axe:runtime editor_playhead
 execute if data storage rhythm_axe:runtime notes run data remove storage rhythm_axe:runtime notes

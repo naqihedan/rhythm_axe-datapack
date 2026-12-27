@@ -36,6 +36,9 @@ $data remove storage rhythm_axe:maps.$(mapid) rating_constant
 $data remove storage rhythm_axe:maps.$(mapid) end_time
 $data remove storage rhythm_axe:maps.$(mapid) highest_score
 $data remove storage rhythm_axe:maps.$(mapid) progress_color
+$data remove storage rhythm_axe:maps.$(mapid) music_offset
+$data remove storage rhythm_axe:maps.$(mapid) osu_creator
+$data remove storage rhythm_axe:maps.$(mapid) osu_version
 $data remove storage rhythm_axe:maps.$(mapid) notes
 $data remove storage rhythm_axe:maps.$(mapid) timing_points
 $data remove storage rhythm_axe:maps.$(mapid) events

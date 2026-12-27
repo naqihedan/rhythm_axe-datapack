@@ -154,6 +154,12 @@
 - **原生确认框（`minecraft:confirmation`）的结构**（2026-10-01 从 `ConfirmationDialog.MAP_CODEC` 核出来，实测可用）：顶层就是 `common`（`title` / `body` / `inputs` / `can_close_with_escape` / `pause` / `after_action`）拍平 + `yes` / `no` 两个 `ActionButton`；
   `ActionButton` = `label` + `tooltip` + `width` + `action`（`{"type":"run_command","command":"/function …"}`）。**不需要 `exit_action`**（那是 `multi_action` / `dialog_list` 才有的）。
   - 判断某类型支持哪些字段的可靠办法：从 loom 缓存的 `minecraft-common.jar` 里读类字段（见「排查手法」）——`DialogTypes` 里能查到 `notice/server_links/dialog_list/multi_action/confirmation` 这五种类型名。
+- **「二选一」选择框要用 `minecraft:multi_action`，不要用 `dialog_list`**（2026-12-26）：
+  `dialog_list` 的每个按钮是 `DialogListDialogScreen` 硬编码生成的 `StaticAction(ShowDialog)` —— **只能跳到另一个 dialog**，挂不了命令。
+  要在选择框里直接跑命令（例：`/osu_import` 打开客户端自绘界面），用 `multi_action` + `actions`，每个按钮自己写 `action`：
+  - 跳转对话框：`{"type":"show_dialog","dialog":"rhythm_axe:map_new"}`（`ClickEvent.ShowDialog` 的字段名是 `dialog`，值可以是命名空间 ID 或内联 dialog）
+  - 执行命令：`{"type":"run_command","command":"/osu_import"}`（对话框内有效的点击事件只有 `copy_to_clipboard` / `custom` / `open_url` / `run_command` / `show_dialog`）
+  - 两条经验：`show_dialog` 的目标 dialog 不存在时**不是加载期报错**，是点击时日志报 `Failed to show dialog for data {}`；`run_command` 走 `ClientPacketListener.sendUnattendedCommand`，Fabric 会先拦客户端命令 ⇒ `/osu_import` 这类客户端命令能直接用。
 
 - **`data modify … merge` 只覆盖、不删除**（★ 2026-12-19 真实事故：「编辑器能对上节奏，正式游玩音乐整首晚一大截」）：
   `merge` 只写源里**有**的键；源里没有的键在目标里**原样留着**。`play/start_of_game/start` 原来只清 `notes/timing_points/events`，

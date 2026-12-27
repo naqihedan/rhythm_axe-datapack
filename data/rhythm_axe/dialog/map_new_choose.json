@@ -1,0 +1,56 @@
+{
+  "type": "minecraft:multi_action",
+  "title": {
+    "text": "新建谱面"
+  },
+  "external_title": {
+    "text": "新建谱面"
+  },
+  "body": [
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "text": "选择一种新建方式："
+      }
+    }
+  ],
+  "columns": 1,
+  "actions": [
+    {
+      "label": {
+        "text": "新建空白谱面",
+        "color": "green"
+      },
+      "tooltip": {
+        "text": "填谱面 id，用默认模板进入编辑器"
+      },
+      "width": 200,
+      "action": {
+        "type": "show_dialog",
+        "dialog": "rhythm_axe:map_new"
+      }
+    },
+    {
+      "label": {
+        "text": "从 osz 导入",
+        "color": "aqua"
+      },
+      "tooltip": {
+        "text": "打开 osu! 导入界面（等同 /osu_import）"
+      },
+      "width": 200,
+      "action": {
+        "type": "run_command",
+        "command": "/osu_import"
+      }
+    }
+  ],
+  "exit_action": {
+    "label": {
+      "text": "取消"
+    },
+    "width": 200
+  },
+  "can_close_with_escape": true,
+  "pause": false
+}

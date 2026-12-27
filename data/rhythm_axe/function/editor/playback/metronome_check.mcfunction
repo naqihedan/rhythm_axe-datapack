@@ -17,6 +17,7 @@ scoreboard players operation #m_rel_bar editor = #m_rel editor
 scoreboard players operation #m_rel_bar editor %= #m_bar editor
 scoreboard players operation #m_rel_bar editor += #m_bar editor
 scoreboard players operation #m_rel_bar editor %= #m_bar editor
+execute if score #m_rel editor matches 0 if score #skip_bar editor matches 1 run scoreboard players set #m_rel_bar editor 1
 execute if score #m_rel_bar editor matches 0 at @s run \
     playsound minecraft:block.note_block.xylophone master @s ~ ~ ~ 1 1
 

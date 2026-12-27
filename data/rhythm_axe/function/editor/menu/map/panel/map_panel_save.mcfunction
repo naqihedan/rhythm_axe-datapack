@@ -5,7 +5,9 @@ function rhythm_axe:editor/file/begin
 data modify storage rhythm_axe:maps.editor op_label set value "谱面信息修改"
 data modify storage rhythm_axe:prop cursor set from storage rhythm_axe:maps.editor history_cursor
 function rhythm_axe:editor/menu/map/panel/map_panel_save_ with storage rhythm_axe:prop
+data modify storage rhythm_axe:maps.editor timing_dirty set value 1b
 function rhythm_axe:editor/file/commit
+execute unless score #anchor_ok editor matches 1 run return fail
 function rhythm_axe:editor/refresh
 data modify storage rhythm_axe:maps.editor feedback set value "已保存谱面设置"
 data remove storage rhythm_axe:maps.editor panel_temp

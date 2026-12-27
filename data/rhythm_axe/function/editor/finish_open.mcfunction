@@ -2,6 +2,8 @@
 # 打开收尾：谱面快照进 history[0] → 传送到 spawn_pos → 反馈（@s = 玩家）
 $data modify storage rhythm_axe:maps.editor mapid set value "$(mapid)"
 $data modify storage rhythm_axe:maps.editor history append from storage rhythm_axe:maps.$(mapid)
+# 在工作副本还原旧余数谱的锚点，原谱面等用户保存后才更新。
+execute unless data storage rhythm_axe:maps.editor history[0].timing_points[].compensation run rhythm_axe_mod timing migrate
 
 # ★ 打开已有谱面后同步 next_note_id = 最大 id + 1（否则新音符 id 会与已有音符冲突，产生重复 id）
 function rhythm_axe:editor/util/scan_next_id

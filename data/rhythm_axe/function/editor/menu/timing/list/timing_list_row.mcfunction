@@ -7,6 +7,7 @@ execute if score #temp_playhead editor matches ..0 run data modify storage rhyth
 execute if score #temp_playhead editor matches 1.. run scoreboard players remove #temp_playhead editor 1
 execute if score #temp_playhead editor matches 0.. run execute store result storage rhythm_axe:prop prev int 1 run scoreboard players get #temp_playhead editor
 execute if score #temp_playhead editor matches 0.. run function rhythm_axe:editor/menu/timing/list/timing_list_line_color with storage rhythm_axe:prop
+$execute if data storage rhythm_axe:maps.editor history[$(cursor)].timing_points[$(index)].music_time run data modify storage rhythm_axe:prop is_red set value 1b
 # 按钮点击值：规范v2 值 = (1000+行序)×100 + 列动作码(编辑3/复制5/粘贴6/删除7)，行序 0 基无上限
 execute store result score #temp editor run data get storage rhythm_axe:prop index
 scoreboard players add #temp editor 1000
