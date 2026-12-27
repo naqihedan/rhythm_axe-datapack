@@ -25,7 +25,10 @@ execute if score #tick editor matches ..-1 run data modify storage rhythm_axe:ed
 data modify storage rhythm_axe:prop speed set from storage rhythm_axe:maps.editor play_speed
 data modify storage rhythm_axe:maps.editor playing set value 1b
 # 记录当前段 bpm/tpb（×1000 取整）供 advance_ 检测时间点变化（播放经过红线随之更新 tick rate）
-execute store result score #rate_bpm editor run data get storage rhythm_axe:prop bpm 1000
+# 多取一位后四舍五入，避免浮点尾差把 260 显示成 259.999。
+execute store result score #rate_bpm editor run data get storage rhythm_axe:prop bpm 10000
+scoreboard players add #rate_bpm editor 5
+scoreboard players operation #rate_bpm editor /= 10 const
 execute store result score #rate_tpb editor run data get storage rhythm_axe:prop tpb
 function rhythm_axe:editor/playback/tickrate_ with storage rhythm_axe:prop
 # 播放头 >=0：立即从播放头处播；负：等 advance_ 里 playhead==0 再播

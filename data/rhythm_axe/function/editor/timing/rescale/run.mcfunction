@@ -53,8 +53,14 @@ execute if score #rs_told editor = #rs_tnew editor run data remove storage rhyth
 execute if score #rs_told editor = #rs_tnew editor run return 0
 
 # 比值 = 新 tps / 旧 tps（tps = bpm × tpb；bpm 取 ×1000 定标保留三位小数）
-execute store result score #rs_bold editor run data get storage rhythm_axe:prop rescale.bpm_old 1000
-execute store result score #rs_bnew editor run data get storage rhythm_axe:prop rescale.bpm_new 1000
+# 多取一位后四舍五入，避免浮点尾差把 260 显示成 259.999。
+execute store result score #rs_bold editor run data get storage rhythm_axe:prop rescale.bpm_old 10000
+scoreboard players add #rs_bold editor 5
+scoreboard players operation #rs_bold editor /= 10 const
+# 多取一位后四舍五入，避免浮点尾差把 260 显示成 259.999。
+execute store result score #rs_bnew editor run data get storage rhythm_axe:prop rescale.bpm_new 10000
+scoreboard players add #rs_bnew editor 5
+scoreboard players operation #rs_bnew editor /= 10 const
 scoreboard players operation #rs_den editor = #rs_bold editor
 scoreboard players operation #rs_den editor *= #rs_told editor
 scoreboard players operation #rs_num editor = #rs_bnew editor

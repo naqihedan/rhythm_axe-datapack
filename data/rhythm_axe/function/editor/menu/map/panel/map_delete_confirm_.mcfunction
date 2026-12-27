@@ -4,6 +4,7 @@ data modify storage rhythm_axe:maps.editor current_panel set value 16
 tellraw @s [{"text":"====删除谱面====","color":"red"}]
 $tellraw @s ["",{"text":"确定要删除","color":"red"},{"nbt":"history[$(cursor)].title","storage":"rhythm_axe:maps.editor","interpret":true,"color":"aqua"},{"text":" - ","color":"gray"},{"nbt":"history[$(cursor)].artist","storage":"rhythm_axe:maps.editor","interpret":true,"color":"aqua"},{"text":" - ","color":"gray"},{"text":"$(mapid)","color":"aqua"},{"text":"？","color":"red"}]
 tellraw @s [{"text":"你可以在回收站找到它","color":"gray","italic":true}]
+tellraw @s {"text":"不会删除资源包里的音频文件，也不会更改 sounds.json。","color":"gray"}
 # 回收站存在同 id 谱面时提示（删除会覆盖导致旧回收站内容永久丢失）
 # 先清理旧复合结构（旧版本 trash.<mapid> 会让 trash_has 读取失败）
 function rhythm_axe:editor/file/trash_migrate

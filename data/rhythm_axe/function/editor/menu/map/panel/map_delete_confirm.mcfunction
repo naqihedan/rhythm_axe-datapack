@@ -8,5 +8,5 @@ execute unless data storage rhythm_axe:maps.editor mapid run return fail
 data modify storage rhythm_axe:maps.editor pending_del set value {}
 data modify storage rhythm_axe:maps.editor pending_del.kind set value "map"
 data modify storage rhythm_axe:maps.editor pending_del.mapid set from storage rhythm_axe:maps.editor mapid
-data modify storage rhythm_axe:maps.editor pending_del.detail set value "把当前谱面移入回收站？\n（之后可以在【回收站】里还原；保存过的内容才会进回收站）"
+data modify storage rhythm_axe:maps.editor pending_del.detail set value "把当前谱面移入回收站？\n只有已保存的内容可以还原。\n不会删除资源包里的音频文件，也不会更改 sounds.json。"
 function rhythm_axe:editor/menu/ops/confirm_delete

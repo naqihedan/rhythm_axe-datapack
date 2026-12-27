@@ -10,7 +10,10 @@ execute store result score #temp editor run bossbar get rhythm_axe:editor_progre
 execute store result storage rhythm_axe:prop playhead int 1 run scoreboard players get #playhead editor
 execute store result storage rhythm_axe:prop cursor int 1 run data get storage rhythm_axe:maps.editor history_cursor
 function rhythm_axe:editor/playback/current_timing
-execute store result score #cur_bpm editor run data get storage rhythm_axe:prop bpm 1000
+# 多取一位后四舍五入，避免浮点尾差把 260 显示成 259.999。
+execute store result score #cur_bpm editor run data get storage rhythm_axe:prop bpm 10000
+scoreboard players add #cur_bpm editor 5
+scoreboard players operation #cur_bpm editor /= 10 const
 execute store result score #cur_tpb editor run data get storage rhythm_axe:prop tpb
 execute store result score #cur_bpb editor run data get storage rhythm_axe:prop bpb
 # 判定缩放（编辑器真实判定用）：同步本刻所在时间点的 judgement_scale → #ed_scale（缺省 1）

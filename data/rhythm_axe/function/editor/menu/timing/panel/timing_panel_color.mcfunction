@@ -2,7 +2,10 @@
 # bpm 变化 或 bpm×tpb（tps）变化 → 红，否则绿；第一个时间点为红
 # 结果写入 maps.editor editing.is_red（1b/0b），由面板显示行读取
 data remove storage rhythm_axe:maps.editor editing.is_red
-execute store result score #temp editor run data get storage rhythm_axe:maps.editor editing.temp.bpm 1000
+# 多取一位后四舍五入，避免浮点尾差把 260 显示成 259.999。
+execute store result score #temp editor run data get storage rhythm_axe:maps.editor editing.temp.bpm 10000
+scoreboard players add #temp editor 5
+scoreboard players operation #temp editor /= 10 const
 execute store result score #index editor run data get storage rhythm_axe:maps.editor editing.temp.tpb
 scoreboard players operation #temp_cursor editor = #temp editor
 scoreboard players operation #temp_cursor editor *= #index editor

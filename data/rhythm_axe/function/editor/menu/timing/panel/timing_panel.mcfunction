@@ -22,7 +22,10 @@ execute if score #temp editor matches 1.. run tellraw @s [{"text":"游戏刻："
 # —— 行101 BPM：[-1] [-0.1] 值 [+0.1] [+1] 【精确输入】 ——
 execute unless data storage rhythm_axe:maps.editor editing.temp.skip_bar run data modify storage rhythm_axe:maps.editor editing.temp.skip_bar set value 0b
 scoreboard players set #v editor 0
-execute if data storage rhythm_axe:maps.editor editing.temp.bpm run execute store result score #v editor run data get storage rhythm_axe:maps.editor editing.temp.bpm 1000
+# 多取一位后四舍五入，避免浮点尾差把 260 显示成 259.999。
+execute if data storage rhythm_axe:maps.editor editing.temp.bpm run execute store result score #v editor run data get storage rhythm_axe:maps.editor editing.temp.bpm 10000
+scoreboard players add #v editor 5
+scoreboard players operation #v editor /= 10 const
 data modify storage rhythm_axe:prop label set value "BPM："
 data modify storage rhythm_axe:prop hover set value "每分钟的拍数，决定本段速度。"
 data modify storage rhythm_axe:prop pre set value '{"text":"[-1]","color":"green","click_event":{"action":"run_command","command":"/trigger editor_click set 10102"},"hover_event":{"action":"show_text","value":"BPM -1"}},{"text":" [-0.1] ","color":"green","click_event":{"action":"run_command","command":"/trigger editor_click set 10103"},"hover_event":{"action":"show_text","value":"BPM -0.1"}}'

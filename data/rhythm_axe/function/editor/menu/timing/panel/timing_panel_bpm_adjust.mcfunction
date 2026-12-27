@@ -1,6 +1,9 @@
 #arg:delta
 # 时间点面板 BPM 加减（只改暂存 editing.temp；delta 单位 = 0.001 BPM）
-execute store result score #v editor run data get storage rhythm_axe:maps.editor editing.temp.bpm 1000
+# 多取一位后四舍五入，避免浮点尾差把 260 显示成 259.999。
+execute store result score #v editor run data get storage rhythm_axe:maps.editor editing.temp.bpm 10000
+scoreboard players add #v editor 5
+scoreboard players operation #v editor /= 10 const
 scoreboard players set #d editor 0
 $scoreboard players set #d editor $(delta)
 scoreboard players operation #v editor += #d editor

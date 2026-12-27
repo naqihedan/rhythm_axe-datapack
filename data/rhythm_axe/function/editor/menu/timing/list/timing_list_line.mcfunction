@@ -1,6 +1,9 @@
 #arg:cursor,index,edit_val,copy_val,paste_val,delete_val
 # 时间点列表单行：█（红/绿）+ 时间/bpm(三位小数)/拍数/刻数/判定缩放 + [编辑][复制][粘贴][删除]
-$execute store result score #v editor run data get storage rhythm_axe:maps.editor history[$(cursor)].timing_points[$(index)].bpm 1000
+# 多取一位后四舍五入，避免浮点尾差把 260 显示成 259.999。
+$execute store result score #v editor run data get storage rhythm_axe:maps.editor history[$(cursor)].timing_points[$(index)].bpm 10000
+scoreboard players add #v editor 5
+scoreboard players operation #v editor /= 10 const
 scoreboard players operation #vi editor = #v editor
 scoreboard players operation #vi editor /= 1000 const
 scoreboard players operation #vf editor = #v editor
