@@ -26,7 +26,7 @@ $execute unless data storage rhythm_axe:prop {tz_kind:"start"} run tellraw @s [\
 {"score":{"name":"#tz_lc10","objective":"editor"},"color":"white"},\
 {"score":{"name":"#tz_lc1","objective":"editor"},"color":"white"},\
 {"text":" 秒  ","color":"white"},\
-{"text":"[截到播放头]","color":"aqua","click_event":{"action":"run_command","command":"/trigger editor_click set 10306"},"hover_event":{"action":"show_text","value":"预览时长 = 起点到当前播放头的时差（播放头还在起点之前时不动）"}}\
+{"text":"[截到播放头]","color":"aqua","click_event":{"action":"run_command","command":"/trigger editor_click set 10306"},"hover_event":{"action":"show_text","value":"预览时长 = 起点到当前播放头的时差（播放头早于预览点时不修改预览时长，并提示）"}}\
 ]
 data remove storage rhythm_axe:prop label
 data remove storage rhythm_axe:prop m_val

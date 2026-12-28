@@ -1,6 +1,7 @@
 #arg:cursor
 # 初始化暂存副本 panel_temp：从当前工作副本复制根字段（剔除 id/notes/timing_points/events/highest_score，
 # 以及旧版残留字段 spawn_pos/author，防止保存时覆盖其他操作的数据）
+data remove storage rhythm_axe:title_editor draft
 data modify storage rhythm_axe:maps.editor panel_temp set value {}
 $data modify storage rhythm_axe:maps.editor panel_temp set from storage rhythm_axe:maps.editor history[$(cursor)]
 data remove storage rhythm_axe:maps.editor panel_temp.id

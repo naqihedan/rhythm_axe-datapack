@@ -10,6 +10,7 @@ function rhythm_axe:editor/file/commit
 execute unless score #anchor_ok editor matches 1 run return fail
 function rhythm_axe:editor/refresh
 data modify storage rhythm_axe:maps.editor feedback set value "已保存谱面设置"
+data remove storage rhythm_axe:title_editor draft
 data remove storage rhythm_axe:maps.editor panel_temp
 data remove storage rhythm_axe:maps.editor map_settings_page
 data remove storage rhythm_axe:prop cursor

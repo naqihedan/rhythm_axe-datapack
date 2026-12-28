@@ -3,7 +3,7 @@
 #       预览时长(刻) = round(当前音乐毫秒 ÷ 50) − 预览起点(刻)
 #   当前音乐毫秒取 mod 算好的 rhythm_axe:editor_time.head_ms
 #   （⚠️ 编辑器内 1 刻 ≠ 50ms —— tick rate 随时间点变，所以不能拿播放头刻直接当毫秒用）
-#   ⚠️ 当前播放头位置 ≤ 预览起点 ⇒ **什么都不做**（用户要求：静默，不改数据）
+#   ⚠️ 当前播放头位置 ≤ 预览起点 ⇒ **不改数据**，输出反馈「当前播放头早于预览点」（否则点了像没反应）
 #   ⚠️ 只改暂存 panel_temp.preview_len —— 和 10303/10304 一样，要点【保存设置】才写进谱面
 scoreboard players set #plen_have editor 0
 scoreboard players set #plen_ms editor 0
@@ -19,7 +19,10 @@ scoreboard players operation #plen_ms editor /= 50 const
 scoreboard players set #plen_start editor 0
 execute store result score #plen_start editor run data get storage rhythm_axe:maps.editor panel_temp.preview_start
 scoreboard players operation #plen_ms editor -= #plen_start editor
-# ≤0（播放头没到起点）→ 静默返回，一个键都不动
+# ≤0（播放头早于预览起点）→ 不改数据，只输出反馈并重绘面板（否则点了像没反应）
+execute if score #plen_ms editor matches ..0 run data modify storage rhythm_axe:maps.editor feedback set value "当前播放头早于预览点"
+execute if score #plen_ms editor matches ..0 run data modify storage rhythm_axe:maps.editor no_undo set value 1b
+execute if score #plen_ms editor matches ..0 run function rhythm_axe:editor/menu/map/panel/map_panel_refresh
 execute if score #plen_ms editor matches ..0 run return 0
 # 与 10303/10304 的值域保持一致（1..12000 刻）
 execute if score #plen_ms editor matches 12001.. run scoreboard players set #plen_ms editor 12000

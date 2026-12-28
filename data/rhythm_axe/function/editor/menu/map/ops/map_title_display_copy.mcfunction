@@ -30,6 +30,8 @@ execute if score #title_nl editor matches 0 run return run tellraw @s [{"text":"
 #    排版：手动「清屏 → 反馈 → 面板」，让反馈落在十行换行**下面**（和面板其它反馈一致）；
 #    `skip_clear` 让随后的 map_panel 不再重复清屏（用完立刻删）
 execute at @s run data modify storage rhythm_axe:maps.editor panel_temp.title set from entity @e[tag=rhythm_axe_title_display,limit=1,sort=nearest] text
+data remove storage rhythm_axe:maps.editor panel_temp.title_gradient
+data remove storage rhythm_axe:title_editor draft
 function rhythm_axe:editor/menu/map/ops/map_title_display_clear
 data modify storage rhythm_axe:maps.editor no_undo set value 1b
 data modify storage rhythm_axe:maps.editor skip_clear set value 1b

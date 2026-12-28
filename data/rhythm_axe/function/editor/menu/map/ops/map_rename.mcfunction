@@ -6,6 +6,7 @@ $execute unless data storage rhythm_axe:maps.$(old_mapid) id run data modify sto
 # 逐键删除旧谱面 storage（26.x data remove 不能删根，只能逐键；删完旧键成空复合=视为不存在）
 # ★ 2026-08-25 修复：id 必须最后删——此前第一个删 id 导致后续所有 if data ...id 判断失效，旧谱 title/notes 等全部残留
 $execute if data storage rhythm_axe:maps.$(old_mapid) id run data remove storage rhythm_axe:maps.$(old_mapid) title
+$execute if data storage rhythm_axe:maps.$(old_mapid) id run data remove storage rhythm_axe:maps.$(old_mapid) title_gradient
 $execute if data storage rhythm_axe:maps.$(old_mapid) id run data remove storage rhythm_axe:maps.$(old_mapid) artist
 $execute if data storage rhythm_axe:maps.$(old_mapid) id run data remove storage rhythm_axe:maps.$(old_mapid) charter
 $execute if data storage rhythm_axe:maps.$(old_mapid) id run data remove storage rhythm_axe:maps.$(old_mapid) author

@@ -4,6 +4,8 @@
 #       因为那一行的 tellraw JSON 被注入的坏组件整条破坏），重置成必然能正常显示的占位。
 # 只改暂存副本 panel_temp：需点【保存设置】才写回谱面。
 data modify storage rhythm_axe:maps.editor panel_temp.title set value "(无标题)"
+data remove storage rhythm_axe:maps.editor panel_temp.title_gradient
+data remove storage rhythm_axe:title_editor draft
 data modify storage rhythm_axe:maps.editor no_undo set value 1b
 data modify storage rhythm_axe:maps.editor feedback set value "已重置谱面标题（保存设置后生效）"
 function rhythm_axe:editor/menu/map/panel/map_panel_refresh

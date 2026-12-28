@@ -22,6 +22,7 @@
 #   校验：python scripts/check_map_fields_sync.py --doc（0=同步；漏项会逐条列出）
 execute if data storage rhythm_axe:runtime id run data remove storage rhythm_axe:runtime id
 execute if data storage rhythm_axe:runtime title run data remove storage rhythm_axe:runtime title
+execute if data storage rhythm_axe:runtime title_gradient run data remove storage rhythm_axe:runtime title_gradient
 execute if data storage rhythm_axe:runtime artist run data remove storage rhythm_axe:runtime artist
 execute if data storage rhythm_axe:runtime charter run data remove storage rhythm_axe:runtime charter
 execute if data storage rhythm_axe:runtime author run data remove storage rhythm_axe:runtime author

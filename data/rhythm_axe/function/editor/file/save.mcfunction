@@ -19,6 +19,7 @@ data remove storage rhythm_axe:prop cursor
 $execute unless data storage rhythm_axe:maps.$(mapid) id run data modify storage rhythm_axe:maps.$(mapid) id set value "tmp"
 $data remove storage rhythm_axe:maps.$(mapid) id
 $data remove storage rhythm_axe:maps.$(mapid) title
+$data remove storage rhythm_axe:maps.$(mapid) title_gradient
 $data remove storage rhythm_axe:maps.$(mapid) artist
 $data remove storage rhythm_axe:maps.$(mapid) charter
 $data remove storage rhythm_axe:maps.$(mapid) author
