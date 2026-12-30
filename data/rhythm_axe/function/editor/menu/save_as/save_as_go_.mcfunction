@@ -9,7 +9,9 @@ data modify storage rhythm_axe:maps.editor history set value []
 data modify storage rhythm_axe:maps.editor history append from storage rhythm_axe:undo save_as_snap
 data remove storage rhythm_axe:undo save_as_snap
 data modify storage rhythm_axe:maps.editor history_cursor set value 0
-data modify storage rhythm_axe:maps.editor history_labels set value []
+data remove storage rhythm_axe:maps.editor history_labels
+data remove storage rhythm_axe:maps.editor last_label
+data remove storage rhythm_axe:maps.editor history[0]._op
 data modify storage rhythm_axe:maps.editor saved_cursor set value -1
 scoreboard players set #history_cursor editor 0
 # ③ mapid 与快照内部 id 同步为新 mapid（★ 修复：此前直接复制导致新谱面内部 id 仍是原 mapid）

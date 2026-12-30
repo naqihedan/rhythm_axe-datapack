@@ -35,6 +35,7 @@ execute if data storage rhythm_axe:prop {dup:1b} run return fail
 function rhythm_axe:editor/util/insert_find with storage rhythm_axe:prop
 execute if data storage rhythm_axe:prop {insert_mode:"append"} run function rhythm_axe:editor/timing/create_append with storage rhythm_axe:prop
 execute if data storage rhythm_axe:prop {insert_mode:"insert"} run function rhythm_axe:editor/timing/create_insert with storage rhythm_axe:prop
+execute unless data storage rhythm_axe:maps.editor op_label run data modify storage rhythm_axe:maps.editor op_label set value "创建时间点"
 # ★ 2026-10-29：新时间点的 tpb 与「它之前那一段」不同时，按 tps 比值同步缩放谱面内容
 #   （context 由调用方在 create 之前用 rescale/new_ctx 准备好；没有 prop.rescale 时本函数静默返回）
 #   ★ 必须放在 file/commit **之前**：让「新增时间点」和「缩放」共用同一个历史快照。

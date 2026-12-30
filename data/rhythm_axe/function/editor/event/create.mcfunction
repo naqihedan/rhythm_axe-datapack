@@ -23,6 +23,7 @@ execute if data storage rhythm_axe:prop {dup:1b} run return fail
 function rhythm_axe:editor/util/insert_find with storage rhythm_axe:prop
 execute if data storage rhythm_axe:prop {insert_mode:"append"} run function rhythm_axe:editor/event/create_append with storage rhythm_axe:prop
 execute if data storage rhythm_axe:prop {insert_mode:"insert"} run function rhythm_axe:editor/event/create_insert with storage rhythm_axe:prop
+execute unless data storage rhythm_axe:maps.editor op_label run data modify storage rhythm_axe:maps.editor op_label set value "创建事件"
 function rhythm_axe:editor/file/commit
 # ★ 创建事件点【不刷新音符】（2026-10-02）：事件点只存 events[]，与音符视觉 / #ed_scale 均无关，
 #   不需要任何刷新（原先这里调 editor/refresh 会整体重建全部音符实体，谱面大时明显卡顿）。

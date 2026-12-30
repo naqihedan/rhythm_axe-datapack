@@ -3,6 +3,7 @@
 execute store result score #del_count editor run data get storage rhythm_axe:maps.editor clipboard.notes
 execute if data storage rhythm_axe:prop clip_bak run data modify storage rhythm_axe:maps.editor clipboard set from storage rhythm_axe:prop clip_bak
 execute unless data storage rhythm_axe:prop clip_bak run data remove storage rhythm_axe:maps.editor clipboard
+execute unless data storage rhythm_axe:maps.editor op_label run data modify storage rhythm_axe:maps.editor op_label set value "删除音符"
 function rhythm_axe:editor/file/commit
 function rhythm_axe:editor/refresh
 data modify storage rhythm_axe:maps.editor feedback set value "已删除"

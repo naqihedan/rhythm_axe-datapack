@@ -1,6 +1,7 @@
 # 批量剪切收尾（由 remove_finish 按 clip_action="batch_cut" 分派）
 # 反馈走反馈系统（顶部提示 + 【撤销】按钮），与【批量删除】一致——不再用单行 tellraw；数量 = 被剪掉的音符数
 # 剪切 = 复制 + 删除：剪贴板**保留**这些音符（之后可直接【批量粘贴】），只清理收集用的临时下标与 prop
+execute unless data storage rhythm_axe:maps.editor op_label run data modify storage rhythm_axe:maps.editor op_label set value "批量剪切音符"
 function rhythm_axe:editor/file/commit
 function rhythm_axe:editor/refresh
 execute store result score #cut_count editor run data get storage rhythm_axe:maps.editor clipboard.notes

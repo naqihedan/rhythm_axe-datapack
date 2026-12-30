@@ -8,6 +8,7 @@ execute if score #index editor matches 0 run return fail
 function rhythm_axe:editor/file/begin
 data modify storage rhythm_axe:prop cursor set from storage rhythm_axe:maps.editor history_cursor
 function rhythm_axe:editor/timing/delete_ with storage rhythm_axe:prop
+execute unless data storage rhythm_axe:maps.editor op_label run data modify storage rhythm_axe:maps.editor op_label set value "删除时间点"
 data modify storage rhythm_axe:maps.editor timing_dirty set value 1b
 function rhythm_axe:editor/file/commit
 execute unless score #anchor_ok editor matches 1 run return fail

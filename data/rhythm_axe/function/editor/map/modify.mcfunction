@@ -7,6 +7,7 @@ execute unless data storage rhythm_axe:prop map_fields run return fail
 function rhythm_axe:editor/file/begin
 data modify storage rhythm_axe:prop cursor set from storage rhythm_axe:maps.editor history_cursor
 function rhythm_axe:editor/map/modify_ with storage rhythm_axe:prop
+execute unless data storage rhythm_axe:maps.editor op_label run data modify storage rhythm_axe:maps.editor op_label set value "谱面信息修改"
 function rhythm_axe:editor/file/commit
 function rhythm_axe:editor/refresh
 

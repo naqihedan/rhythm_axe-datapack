@@ -29,6 +29,7 @@ data remove storage rhythm_axe:prop insert_mode
 function rhythm_axe:editor/util/insert_find with storage rhythm_axe:prop
 execute if data storage rhythm_axe:prop {insert_mode:"append"} run function rhythm_axe:editor/note/retime/retime_append with storage rhythm_axe:prop
 execute if data storage rhythm_axe:prop {insert_mode:"insert"} run function rhythm_axe:editor/note/retime/retime_insert with storage rhythm_axe:prop
+execute unless data storage rhythm_axe:maps.editor op_label run data modify storage rhythm_axe:maps.editor op_label set value "移动音符"
 function rhythm_axe:editor/file/commit
 function rhythm_axe:editor/refresh
 tellraw @s [{"text":"[编辑器] 已移动音符 ","color":"green"},{"nbt":"note_id","storage":"rhythm_axe:prop","color":"aqua"},{"text":" → ","color":"green"},{"nbt":"time","storage":"rhythm_axe:prop","color":"aqua"},{"text":"刻","color":"green"}]

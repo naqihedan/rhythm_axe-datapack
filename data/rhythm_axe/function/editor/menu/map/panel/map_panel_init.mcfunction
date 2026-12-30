@@ -9,6 +9,8 @@ data remove storage rhythm_axe:maps.editor panel_temp.notes
 data remove storage rhythm_axe:maps.editor panel_temp.timing_points
 data remove storage rhythm_axe:maps.editor panel_temp.events
 data remove storage rhythm_axe:maps.editor panel_temp.highest_score
+# 撤销操作名属于编辑历史，不参与谱面设置暂存
+data remove storage rhythm_axe:maps.editor panel_temp._op
 data remove storage rhythm_axe:maps.editor panel_temp.spawn_pos
 data remove storage rhythm_axe:maps.editor panel_temp.author
 # 旧谱面可能缺新字段，补缺省值（保证面板显示与保存字段完整）

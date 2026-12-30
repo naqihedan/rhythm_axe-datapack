@@ -8,6 +8,10 @@ function rhythm_axe:editor/menu/note/df/df_dist_drive
 data modify storage rhythm_axe:prop cursor set from storage rhythm_axe:maps.editor history_cursor
 function rhythm_axe:editor/util/move_out_drive
 function rhythm_axe:editor/util/move_in_drive
+# 撤销快照操作名（按本次分布模式）
+execute if data storage rhythm_axe:prop do_time if data storage rhythm_axe:prop do_space run data modify storage rhythm_axe:maps.editor op_label set value "时间+位置分布"
+execute if data storage rhythm_axe:prop do_time unless data storage rhythm_axe:prop do_space run data modify storage rhythm_axe:maps.editor op_label set value "时间分布"
+execute unless data storage rhythm_axe:prop do_time if data storage rhythm_axe:prop do_space run data modify storage rhythm_axe:maps.editor op_label set value "位置分布"
 function rhythm_axe:editor/file/commit
 function rhythm_axe:editor/refresh
 scoreboard players add #content_ver editor 1

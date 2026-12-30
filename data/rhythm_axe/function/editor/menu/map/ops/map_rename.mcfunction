@@ -2,7 +2,10 @@
 # 谱面改名：正式存储整体搬移（未保存谱面无正式存储 → 从工作副本创建）+ 更新 id 字段 + 更新编辑状态
 $execute if data storage rhythm_axe:maps.$(old_mapid) id run data modify storage rhythm_axe:maps.$(new_mapid) {} merge from storage rhythm_axe:maps.$(old_mapid)
 # ★ 2026-08-25 源无正式存储（未保存谱面）→ 从工作副本 history[$(cursor)] 创建新谱正式存储，否则改名后 data get maps.$(new_mapid) 为空
-$execute unless data storage rhythm_axe:maps.$(old_mapid) id run data modify storage rhythm_axe:maps.$(new_mapid) {} merge from storage rhythm_axe:maps.editor history[$(cursor)]
+$execute unless data storage rhythm_axe:maps.$(old_mapid) id run data modify storage rhythm_axe:prop save_snap set from storage rhythm_axe:maps.editor history[$(cursor)]
+$execute unless data storage rhythm_axe:maps.$(old_mapid) id run data remove storage rhythm_axe:prop save_snap._op
+$execute unless data storage rhythm_axe:maps.$(old_mapid) id run data modify storage rhythm_axe:maps.$(new_mapid) {} merge from storage rhythm_axe:prop save_snap
+$execute unless data storage rhythm_axe:maps.$(old_mapid) id run data remove storage rhythm_axe:prop save_snap
 # 逐键删除旧谱面 storage（26.x data remove 不能删根，只能逐键；删完旧键成空复合=视为不存在）
 # ★ 2026-08-25 修复：id 必须最后删——此前第一个删 id 导致后续所有 if data ...id 判断失效，旧谱 title/notes 等全部残留
 $execute if data storage rhythm_axe:maps.$(old_mapid) id run data remove storage rhythm_axe:maps.$(old_mapid) title

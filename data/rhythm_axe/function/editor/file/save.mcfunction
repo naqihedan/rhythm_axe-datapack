@@ -47,7 +47,11 @@ $data remove storage rhythm_axe:maps.$(mapid) notes
 $data remove storage rhythm_axe:maps.$(mapid) timing_points
 $data remove storage rhythm_axe:maps.$(mapid) events
 $data remove storage rhythm_axe:maps.$(mapid) editor_playhead
-$data modify storage rhythm_axe:maps.$(mapid) {} merge from storage rhythm_axe:maps.editor history[$(cur)]
+# ★ 2026-12-29：快照里的 _op（撤销操作名）属于编辑历史，不写入正式谱面
+$data modify storage rhythm_axe:prop save_snap set from storage rhythm_axe:maps.editor history[$(cur)]
+data remove storage rhythm_axe:prop save_snap._op
+$data modify storage rhythm_axe:maps.$(mapid) {} merge from storage rhythm_axe:prop save_snap
+data remove storage rhythm_axe:prop save_snap
 # ★ 强制键与内部 id 一致：工作副本里的 id 可能是旧名（改名后不同步）⇒ 不改会被 merge 写进正式存储（2026-09-10）
 $data modify storage rhythm_axe:maps.$(mapid) id set value "$(mapid)"
 # 保存时剔除音符的 selected（正式谱面不带选中状态；工作副本保留选中）

@@ -16,6 +16,7 @@ execute unless data storage rhythm_axe:prop found_index run return fail
 # 修改并提交
 function rhythm_axe:editor/file/begin
 function rhythm_axe:editor/note/modify/modify_ with storage rhythm_axe:prop
+execute unless data storage rhythm_axe:maps.editor op_label run data modify storage rhythm_axe:maps.editor op_label set value "修改音符"
 function rhythm_axe:editor/file/commit
 function rhythm_axe:editor/refresh
 tellraw @s [{"text":"[编辑器] 已修改音符 ","color":"green"},{"nbt":"note_id","storage":"rhythm_axe:prop","color":"aqua"}]
