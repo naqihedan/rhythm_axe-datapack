@@ -1,7 +1,12 @@
-# 时间点列表【复制】前置：点击值 = (1000+行序)×100 + 5 → prop.index
+# 时间点列表【复制】前置：点击值 = (1000+页内行序)×100 + 5 → 绝对下标 = timing_page×17 + 页内行序
 scoreboard players operation #temp editor = #click_value editor
 scoreboard players operation #temp editor /= 100 const
 scoreboard players remove #temp editor 1000
+scoreboard players set #temp_cursor editor 0
+execute store result score #temp_cursor editor run data get storage rhythm_axe:maps.editor timing_page
+scoreboard players set #temp_playhead editor 17
+scoreboard players operation #temp_cursor editor *= #temp_playhead editor
+scoreboard players operation #temp editor += #temp_cursor editor
 data modify storage rhythm_axe:prop cursor set from storage rhythm_axe:maps.editor history_cursor
 execute store result storage rhythm_axe:prop index int 1 run scoreboard players get #temp editor
 function rhythm_axe:editor/menu/timing/list/timing_list_copy_ with storage rhythm_axe:prop
