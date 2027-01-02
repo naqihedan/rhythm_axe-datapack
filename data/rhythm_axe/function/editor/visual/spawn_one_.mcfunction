@@ -48,7 +48,9 @@ execute if score #n_type editor matches 3 unless data storage rhythm_axe:prop no
 execute if score #n_type editor matches 4 unless data storage rhythm_axe:prop note.duration run scoreboard players set #n_dur editor 3
 # 颜色（死亡时才用不着；此处只在窗口内读，省掉绝大多数无用读取）
 execute store result score #n_color editor run data get storage rhythm_axe:prop note.color
-# 结束虚拟时刻（判定发光那一刻的下一刻出窗）：普通 = time；玻璃 = time+dur×16/流速+1（静默，随流速缩放）；混凝土 = time+dur（但音符只活跃到 time+dur-1，长度=dur）
+# 结束虚拟时刻（判定发光那一刻的下一刻出窗）：普通 = time；玻璃 = time+dur×16/流速（静默，随流速缩放）；混凝土 = time+dur（但音符只活跃到 time+dur-1，长度=dur）
+# ★ 2027-01-02 玻璃去掉 +1：后段时长 = dur（place_glass_s2 分母），playhead ∈ time+1..time+dur 共 dur 帧走完 dur 格，下一帧出窗。
+#   旧 +1 让玻璃多活 1 刻 ⇒ 后段分母变 dur+1，每刻只走 dur/(dur+1) 格（dur=8 → 0.88）。
 scoreboard players operation #n_end editor = #n_time editor
 execute if score #n_type editor matches 3 run scoreboard players operation #n_end editor += #n_dur editor
 execute if score #n_type editor matches 3 run scoreboard players remove #n_end editor 1
@@ -57,7 +59,6 @@ scoreboard players operation #glass_end editor = #n_dur editor
 execute if score #n_type editor matches 4 if score #ig_on editor matches 0 run scoreboard players operation #glass_end editor *= 16 const
 execute if score #n_type editor matches 4 if score #ig_on editor matches 0 run scoreboard players operation #glass_end editor /= editor_note_speed options
 execute if score #n_type editor matches 4 run scoreboard players operation #n_end editor += #glass_end editor
-execute if score #n_type editor matches 4 run scoreboard players add #n_end editor 1
 # ★ 真实判定模式：普通音符（0..2）窗口延长到 miss 时刻（time+2x+1）——判定期间音符要留在世界里
 function rhythm_axe:editor/judge/window_extend
 # 进度 prog（×1000）：出生 0 → 判定 1000（clamp；分母<=0 视为已到判定）

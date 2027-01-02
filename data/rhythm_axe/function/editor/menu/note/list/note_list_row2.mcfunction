@@ -31,7 +31,7 @@ $execute if data storage rhythm_axe:maps.editor history[$(cursor)].notes[$(index
 execute if score #temp_type editor matches 4 if score #temp_pow editor matches 1 if score #temp_dur editor matches 1.. run scoreboard players remove #temp editor 4
 execute if score #temp_playhead editor < #temp editor run scoreboard players set #show_row editor 0
 # 消失刻 = 实体 editor_n_end（playhead > 消失刻 → 已消失）：
-#   普通 0/1/2：time；混凝土 3：time+dur-1；玻璃 4：time+dur+1（与 spawn_one_ 的 #n_end 一致）
+#   普通 0/1/2：time；混凝土 3：time+dur-1；玻璃 4：time+dur×16/note_speed（与 spawn_one_ 的 #n_end 一致）
 scoreboard players set #temp_cursor editor 0
 $execute if data storage rhythm_axe:maps.editor history[$(cursor)].notes[$(index)].duration run execute store result score #temp_cursor editor run data get storage rhythm_axe:maps.editor history[$(cursor)].notes[$(index)].duration
 scoreboard players set #temp_type editor 0
@@ -40,7 +40,6 @@ $execute store result score #temp editor run data get storage rhythm_axe:maps.ed
 execute if score #temp_type editor matches 3 run scoreboard players operation #temp editor += #temp_cursor editor
 execute if score #temp_type editor matches 3 run scoreboard players remove #temp editor 1
 execute if score #temp_type editor matches 4 run scoreboard players operation #temp editor += #temp_cursor editor
-execute if score #temp_type editor matches 4 run scoreboard players add #temp editor 1
 execute if score #temp_playhead editor > #temp editor run scoreboard players set #show_row editor 0
 # 复选框：note id + 选中状态（实体带 editor_note_selected 且 note_id 匹配；供排序与勾选）
 $execute if score #show_row editor matches 1 run execute store result score #ncid editor run data get storage rhythm_axe:maps.editor history[$(cursor)].notes[$(index)].id

@@ -27,7 +27,7 @@ execute if score #temp_ig editor matches 0 run scoreboard players operation #tem
 # 出生刻判定（与 spawn_one_ 一致，无线性提前）：playhead < 出生刻 → 未出生
 execute if score #temp_playhead editor < #temp editor run scoreboard players set #is_alive editor 0
 # 消失刻 = 实体 editor_n_end（playhead > 消失刻 → 已消失；与 spawn_one_ 的 #n_end 一致）：
-#   普通 0/1/2：time；混凝土 3：time+dur-1；玻璃 4：time+dur×16/note_speed+1（ignore_note_speed=1 不缩放）
+#   普通 0/1/2：time；混凝土 3：time+dur-1；玻璃 4：time+dur×16/note_speed（ignore_note_speed=1 不缩放）
 scoreboard players set #temp_cursor editor 0
 $execute if data storage rhythm_axe:maps.editor history[$(cursor)].notes[$(index)].duration run execute store result score #temp_cursor editor run data get storage rhythm_axe:maps.editor history[$(cursor)].notes[$(index)].duration
 scoreboard players set #temp_type editor 0
@@ -40,7 +40,6 @@ execute if score #temp_type editor matches 4 run scoreboard players operation #t
 execute if score #temp_type editor matches 4 if score #temp_ig editor matches 0 run scoreboard players operation #temp_glass editor *= 16 const
 execute if score #temp_type editor matches 4 if score #temp_ig editor matches 0 run scoreboard players operation #temp_glass editor /= editor_note_speed options
 execute if score #temp_type editor matches 4 run scoreboard players operation #temp editor += #temp_glass editor
-execute if score #temp_type editor matches 4 run scoreboard players add #temp editor 1
 execute if score #temp_playhead editor > #temp editor run scoreboard players set #is_alive editor 0
 # 存活：count（0-based）作为存活序号；等于 target → 命中（写 found_index、置 #note_found）
 execute if score #is_alive editor matches 1 run execute store result score #temp editor run data get storage rhythm_axe:prop count

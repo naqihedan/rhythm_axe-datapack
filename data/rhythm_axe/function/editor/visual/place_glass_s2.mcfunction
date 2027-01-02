@@ -2,11 +2,12 @@
 # @s = 展示实体；镜像缓动 = 类型 1↔2 互换，3 不变
 scoreboard players operation #n display_calc = #playhead editor
 scoreboard players operation #n display_calc -= @s editor_n_time
-# ★ 2026-09-04 修复"最后少走一格/倒数第二格停两刻"：total = 后段实际存活帧数 = end-time（D+1），
-#   使终点在最后一个存活帧由真实位移走到、下一帧出窗；而非用 editor_n_dur(=D) 导致末帧提前饱和、
-#   终点由 clamp 帧"贴"上（最后一格没走进、卡倒数第二格 2 帧）。dur=0 时 total=1，停在判定位置一帧后消失。
-scoreboard players operation #total display_calc = @s editor_n_end
-scoreboard players operation #total display_calc -= @s editor_n_time
+# ★ 2027-01-02 修复"过判定位置后每刻只走 0.88 格"：total = 后段时长 = editor_n_dur（=D）。
+#   旧写法用 end-time（=D+1，因消失刻多留 1 刻）当分母 ⇒ 整条后段曲线被拉长 1 刻，
+#   每刻位移 = D/(D+1) 格（dur=8 时 0.88），与游玩侧（glass/seg2 分母 = dur）不一致。
+#   后段帧数 = D（playhead ∈ time+1..time+D），最后一帧 ratio=10000 走到终点，下一帧出窗。
+#   dur=0 时 total=1，停在判定位置一帧后消失。
+scoreboard players operation #total display_calc = @s editor_n_dur
 execute if score #total display_calc matches ..0 run scoreboard players set #total display_calc 1
 # clamp：ph 超过 total（end 帧后）时 ratio 越界 → 停在终点
 execute if score #n display_calc > #total display_calc run scoreboard players operation #n display_calc = #total display_calc
